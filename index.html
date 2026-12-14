@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d2a33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="해체감리">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>해체공사감리 서식작성 앱 (2026.12.14 13:35)</title>
+<meta name="claude:search" content="해체공사 감리자가 서울시 해체공사장 총괄 운영지침에 따른 단계별 서식을 작성하는 도구입니다. 현장정보를 한 번 입력하고 공사감리일지, 현장사진대지, 필수확인점 안전점검표, 착공신고 자체 안전점검표를 작성해 A4 PDF로 저장합니다. 사진을 올려 2열 사진대지를 만들고 단계별 업무 진행 현황을 확인합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#eef0f2;--pan:#fff;--ink:#1b2126;--mut:#5d6870;--line:#d5dade;--acc:#e8601c;--acc2:#1d2a33;--soft:#fdf0e8;--ok:#1f7a4d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14191d;--pan:#1e252a;--ink:#e8ecef;--mut:#9aa6ae;--line:#344048;--soft:#3a2a20;--acc2:#0d1316;--ok:#5cc28f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14191d;--pan:#1e252a;--ink:#e8ecef;--mut:#9aa6ae;--line:#344048;--soft:#3a2a20;--acc2:#0d1316;--ok:#5cc28f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--acc2);color:#fff;padding:14px 16px 0}
+.hw{max-width:1400px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+h1.app{font-size:clamp(22px,3vw,30px);line-height:1.1;margin:0;font-weight:700}
+.sitename{color:#ffb98f;font-size:15px}
+.mode{margin-inline-start:auto;font-size:13px;color:#b9c4cb}
+nav{display:flex;gap:2px;overflow-x:auto;margin-top:12px}
+nav a{flex:none;color:#cfd8dd;text-decoration:none;padding:10px 14px;font-size:15px;border-radius:8px 8px 0 0;min-height:44px;display:flex;align-items:center}
+nav a.on{background:var(--bg);color:var(--ink);font-weight:700}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+main{max-width:1400px;margin:0 auto;padding:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.bar select{flex:1 1 240px;max-width:420px}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--pan);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+button.sm{min-height:34px;padding:4px 10px;font-size:14px}
+button.warn{color:#c0392b}
+input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--pan);color:var(--ink);width:100%}
+textarea{resize:vertical;min-height:64px}
+label.f{display:block;margin-bottom:10px;font-size:14px;color:var(--mut)}
+label.f>span{display:block;margin-bottom:3px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:980px){.cols{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{font-size:18px;margin:0 0 12px}
+.card h3{font-size:16px;margin:14px 0 8px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips button{min-height:36px;font-size:14px;padding:4px 10px;background:var(--soft);border-color:transparent}
+.prev{position:sticky;top:8px}
+@media(max-width:980px){.prev{position:static}}
+.pvhd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.pvhd b{margin-inline-end:auto}
+.pvs{display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 80px);overflow:auto;padding:4px}
+@media(max-width:980px){.pvs{max-height:none}}
+.pv{overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18);background:#fff;flex:none}
+.pv>.a4{transform-origin:0 0}
+.muted{color:var(--mut);font-size:14px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ph{border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--bg)}
+.ph .th{aspect-ratio:4/3;background:#ccc center/cover no-repeat;border-radius:4px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;color:#555;font-size:13px}
+.ph input{font-size:14px;padding:6px}
+.ph .acts{display:flex;gap:4px;margin-top:4px}
+.ph .acts button{flex:1;min-height:32px;padding:2px;font-size:13px}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:14px;text-align:center;margin-bottom:10px;color:var(--mut)}
+.drop.over{border-color:var(--acc);background:var(--soft)}
+.file{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+details.stg{border:1px solid var(--line);border-radius:8px;margin-bottom:8px;padding:0 10px}
+details.stg summary{padding:10px 0;font-weight:700;cursor:pointer;min-height:44px}
+details.stg.cur{border-color:var(--acc);border-width:2px}
+.ckwrap{overflow-x:auto;margin:8px 0 14px;-webkit-overflow-scrolling:touch}
+table.cked{width:100%;min-width:640px;border-collapse:collapse;font-size:14px;table-layout:fixed}
+table.cked th,table.cked td{border:1px solid var(--ink);padding:0;vertical-align:middle}
+table.cked th{background:var(--line);padding:6px 4px;font-weight:700;text-align:center}
+table.cked input{width:100%;border:0;border-radius:0;background:transparent;padding:9px 6px;min-height:40px;font:inherit;color:inherit;text-align:center}
+table.cked td.nm input{text-align:left}
+table.cked tr.sg td{background:var(--soft);font-weight:700}
+table.cked tr.sg td.sgn{padding:8px 6px}
+table.cked tr.cur td{border-left-width:1px}
+table.cked tbody.cur{outline:3px solid var(--acc);outline-offset:-2px}
+table.cked .tools{display:flex;gap:4px;padding:4px;flex-wrap:wrap}
+table.cked .tools button{min-height:32px;font-size:12px;padding:4px 8px}
+table.cked td.nm{display:flex;align-items:center}
+table.cked td.nm .dl{flex:none;min-height:32px;width:34px;padding:0;margin:0 3px;font-size:13px}
+table.cked td.nm .dl.arm{width:auto;padding:0 6px;background:#c0392b;color:#fff}
+.it{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:4px;margin-bottom:6px;align-items:center}
+.it input{font-size:14px;padding:6px}
+@media(max-width:640px){.it{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.it input:first-child{grid-column:1/-1}}
+.ith{font-size:12px;color:var(--mut)}
+.srow{display:grid;grid-template-columns:minmax(0,2.2fr) 70px 70px minmax(0,1.3fr);gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.srow input,.srow select{font-size:14px;padding:6px}
+@media(max-width:640px){.srow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.srow>div:first-child{grid-column:1/-1}}
+.steps{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:14px}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--acc2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.step.done .n{background:var(--ok)}
+.step.cp .n{background:var(--acc)}
+.step h3{margin:0 0 4px;font-size:17px}
+.step ul{margin:6px 0;padding-inline-start:20px;font-size:15px}
+.step .fm{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--soft);margin-inline-end:4px}
+.tag.ok{background:var(--ok);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-bottom:18px}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero .card{margin:0}
+.big{font-size:28px;font-weight:700;line-height:1.1}
+.plist label{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);min-height:44px}
+.plist input{width:22px;height:22px;flex:none}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d2a33;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;display:none;z-index:50;max-width:90vw}
+#gal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:55;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}
+#gal .box{background:#fff;border-radius:12px;max-width:900px;width:100%;padding:14px}
+#gal .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}
+#gal label{position:relative;display:block;aspect-ratio:4/3;background:#eee center/cover no-repeat;border-radius:8px;border:3px solid transparent;cursor:pointer}
+#gal label:has(input:checked){border-color:#e8641b}
+#gal label input{position:absolute;top:6px;left:6px;width:22px;height:22px}
+#gal label span{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 4px}
+#busy{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:60;color:#fff;font-size:18px}
+#stage{position:fixed;left:-12000px;top:0;width:794px;background:#fff}
+#printArea{display:none}
+
+/* ===== A4 서식 ===== */
+.a4{width:210mm;height:297mm;background:#fff;color:#000;font-family:"Nanum Gothic","Malgun Gothic",sans-serif;font-size:10pt;line-height:1.4;padding:14mm 15mm 10mm;position:relative;overflow:hidden}
+.a4 table{border-collapse:collapse;width:100%}
+.ck table.bd,.ck table.inf,.lg table.wk,.lg table.hd{table-layout:fixed}
+.a4 td,.a4 th{border:1px solid #000;padding:1.2mm 2mm;vertical-align:middle;font-weight:400;word-break:keep-all;overflow-wrap:anywhere}
+.a4 .lb{font-size:9.5pt;margin-bottom:2mm}
+.a4 .pn{position:absolute;bottom:7mm;left:0;right:0;text-align:center;font-size:9pt}
+.a4 .sealw{position:relative;display:inline-block}
+.a4 .seal{position:absolute;width:15mm;height:15mm;left:50%;top:50%;margin:-7.5mm 0 0 -7.5mm;background:center/contain no-repeat;opacity:.92}
+/* 감리일지 */
+.lg .ttl{text-align:center;font-size:17pt;font-weight:800;letter-spacing:2mm;margin:0 0 3mm}
+.lg table.hd td{border-left:0;border-right:0;padding:1.5mm 1mm;height:9mm}
+.lg table.hd tr:first-child td{border-top:2px solid #000}
+.lg .sm{font-size:8pt}
+.lg table.wk{margin-top:2.5mm;border-top:2px solid #000}
+.lg table.wk td,.lg table.wk th{border-left:1px solid #000;border-right:0}
+.lg table.wk td.wl{border-left:0}
+.lg table.wk th{height:9mm;text-align:center}
+.lg table.wk td.c{text-align:center}
+.lg table.wk td.t{vertical-align:middle;white-space:pre-wrap}
+.lg .box{border-top:1px solid #000;padding:1.5mm 1mm;white-space:pre-wrap}
+.lg .how{border-top:3px double #000;margin-top:1mm;font-size:8pt}
+.lg .how .h{background:#c8c8c8;text-align:center;font-size:10pt;padding:1.2mm;border-bottom:1px solid #000}
+.lg .how ol{margin:2mm 0 0;padding-left:6mm}
+.lg .how p{margin:2mm 0 2mm 2mm}
+.lg .ft{text-align:right;font-size:8pt;border-top:1px solid #000;padding-top:1mm}
+/* 사진대지 */
+.ps .pt{font-size:12pt;font-weight:800;margin:1mm 0 5mm 1mm}
+.ps table{width:100%;table-layout:fixed}
+.ps table td,.ps table th{border:1px solid #000}
+.ps th{font-size:12pt;font-weight:800;padding:1.2mm 2.5mm;height:8mm}
+.ps td.cp{height:7mm;padding:1mm 2.5mm;font-size:10.5pt;line-height:1.3;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.ps td.im{height:52mm;padding:2mm}
+.ps .img{width:100%;height:100%;background:#fff center/cover no-repeat}
+.ps .img.ct{background-size:contain}
+.a4 .img.ct{background-size:contain!important}
+.ph .th.ct{background-size:contain;background-color:#fff}
+/* 첨부서류 */
+.dc{display:flex;flex-direction:column}
+.dc .pt{font-size:12pt;font-weight:800;margin:1mm 0 4mm 1mm;display:flex;justify-content:space-between}
+.dc .pt span{font-weight:400;font-size:10pt}
+.dc .cp{font-size:12pt;font-weight:700;margin:0 0 2mm 1mm;padding:1.5mm 3mm;border:1px solid #000;display:inline-block;align-self:flex-start}
+.dc .dbox{flex:1;padding:2mm 0 4mm}
+.dc .img{width:100%;height:100%;background:#fff top center/contain no-repeat}
+/* 필수확인점 */
+.ck .lb2{font-size:9pt;margin:0}
+.ck .ttl{text-align:center;font-size:16pt;font-weight:800;margin:5mm 0 3mm}
+.ck .st{font-weight:400;font-size:12pt;margin:0 0 1mm 1mm}
+.ck .sst{margin:1mm 0 1.5mm 1mm;font-size:11pt;font-family:'Batang','바탕','Nanum Myeongjo',serif}
+.ck table.inf{border:1px solid #000;margin-bottom:2.5mm}
+.ck table.inf td{font-size:10.5pt;height:9mm;padding:.5mm 1.5mm}
+.ck table.inf td.gh{font-weight:400}
+.ck table.inf td.cc{font-size:10pt}
+.ck td.sg2{padding:.6mm 2mm;line-height:1.3}
+.ck .sgl{display:flex;align-items:center;font-size:9.5pt}
+.ck .sgl .k{width:20mm;text-align:justify;text-align-last:justify;margin-right:5mm}
+.ck .sgl .v{flex:none;margin-right:5mm}
+.ck .sgl .sealw .seal{width:14mm;height:14mm;margin:-7mm 0 0 -5mm}
+.ck table.bd{border-top:3px double #000}
+.ck table.bd tr.hd td{text-align:center;font-size:10.5pt;font-weight:400;background:#fff;height:6.5mm}
+.ck .nt{border-left:0!important;border-right:0!important;letter-spacing:.4pt}
+.ck table td{font-size:8.6pt;padding:0.7mm 1.5mm;height:5.6mm}
+.ck .gh{background:#dcdcdc;text-align:center;font-weight:700}
+.ck .nt{color:#1f3fa8;font-weight:800;text-align:center;font-size:10.5pt}
+.ck td.sg{font-weight:400;font-size:10.5pt;background:#fff}
+.ck tr.cur td{font-weight:800}
+.ck tr.curh td{border-top:2.4px solid #000}
+.ck td.cc{text-align:center}
+.ck .how{border:1px solid #000;border-top:0;font-size:7.6pt;padding:1mm 2mm;line-height:1.35}
+.ck .how .h{background:#c8c8c8;text-align:center;font-size:9pt;margin:0 -2mm 1mm;border-bottom:1px solid #000}
+.ck .how p{margin:0}
+.ck .grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #000;border-left:1px solid #000;margin-top:3mm}
+.ck .cell{border-right:1px solid #000;border-bottom:1px solid #000}
+.ck .cell .h{background:#dcdcdc;text-align:center;font-weight:700;padding:1mm;border-bottom:1px solid #000;font-size:10pt}
+.ck .cell .img{height:62mm;margin:2mm;background:#fff center/cover no-repeat}
+.ck .cell .c{padding:1mm 2mm;font-size:9pt;min-height:11mm;border-top:1px solid #000;white-space:pre-wrap}
+/* 자체 안전점검표 */
+.sf .ttl{border:1.5px solid #000;font-size:15pt;font-weight:800;padding:2mm 3mm;margin:2mm 0 4mm;display:inline-block}
+.sf .ad{font-weight:800;margin-bottom:2mm}
+.sf table td{font-size:8.3pt;padding:0.6mm 1.2mm}
+.sf .hd td{background:#4a4a4a;color:#fff;font-size:8.5pt}
+.sf .gh td{background:#e6e6e6;text-align:center;font-weight:700}
+.sf td.g{text-align:center;font-weight:700;font-size:10pt;line-height:1.5}
+.sf td.k{text-align:center}
+.sf td.cc{text-align:center;width:11mm}
+.sf .cf{text-align:center;font-size:12pt;margin:4mm 0 1mm}
+.sf .dt{text-align:center;font-size:12pt;margin-bottom:4mm}
+.sf .sg{display:grid;grid-template-columns:18mm 1fr 34mm 1fr;align-items:center;row-gap:3mm;font-size:10.5pt}
+.sf .sg b{font-size:11pt}
+.sf .grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:4mm}
+.sf .cell .h{text-align:center;font-weight:700;margin-bottom:1mm}
+.sf .cell .img{height:52mm;border:1px solid #000;background:#fff center/cover no-repeat}
+
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  header,main,#toast,#busy{display:none!important}
+  #printArea{display:block}
+  #printArea .a4{page-break-after:always;break-after:page}
+}
+</style>
+</head>
+<body>
+<header><div class="hw">
+  <div class="top"><h1 class="app">해체감리 서식작성</h1><span class="sitename" id="siteName"></span><span class="mode"><span id="mode">불러오는 중…</span> · 버전 2026.12.14 13:35</span></div>
+  <nav id="nav">
+    <a href="#guide" data-t="guide">단계별 업무</a>
+    <a href="#site" data-t="site">현장정보</a>
+    <a href="#log" data-t="log">감리일지</a>
+    <a href="#photo" data-t="photo">현장사진대지</a>
+    <a href="#check" data-t="check">필수확인점 점검표</a>
+    <a href="#selfcheck" data-t="selfcheck">착공 자체안전점검표</a>
+    <a href="#docs" data-t="docs">첨부서류</a>
+    <a href="#print" data-t="print">출력·백업</a>
+  </nav>
+</div></header>
+<main id="main"><p class="muted">불러오는 중입니다…</p></main>
+<div id="stage"></div>
+<div id="printArea"></div>
+<div id="toast" role="status"></div>
+<div id="gal"></div>
+<div id="busy"><span id="busyTxt">PDF 만드는 중…</span></div>
+
+<script>
+{
+/* ---------- 기본 ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const br=v=>esc(v).replace(/\n/g,'<br>');
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const WD=['일','월','화','수','목','금','토'];
+const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const kDate=s=>{const d=pd(s);return d?`${d.getFullYear()}년 ${pad(d.getMonth()+1)}월 ${pad(d.getDate())}일`:''};
+const kDateW=s=>{const d=pd(s);return d?`${kDate(s)} ( ${WD[d.getDay()]}요일)`:''};
+const dotDate=s=>(s||'').replace(/-/g,'.');
+const compact=s=>(s||'').replace(/-/g,'');
+const spaced=n=>(n||'').length&&(n||'').length<=4?(n||'').split('').join(' '):(n||'');
+const uid=()=>'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const clone=o=>JSON.parse(JSON.stringify(o));
+function getP(o,p){return p.split('.').reduce((a,k)=>a==null?a:a[k],o)}
+function setP(o,p,v){const ks=p.split('.');let a=o;for(let i=0;i<ks.length-1;i++){if(a[ks[i]]==null)a[ks[i]]={};a=a[ks[i]]}a[ks[ks.length-1]]=v}
+let toastT;function toast(m,ms=2600){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',ms)}
+function busy(on,txt){$('#busy').style.display=on?'flex':'none';if(txt)$('#busyTxt').textContent=txt}
+const withTO=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+
+/* ---------- 저장소 ---------- */
+const S={mode:'mem',recs:new Map(),tab:'guide',cur:{},dl:null,assets:null,col:null};
+const imgCache={};
+let IDB=null;
+function idbOpen(){return new Promise((res,rej)=>{try{const r=indexedDB.open('haeche-gamri',1);r.onupgradeneeded=()=>{r.result.createObjectStore('recs',{keyPath:'id'});r.result.createObjectStore('imgs')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+function idbReq(store,mode,fn){return new Promise((res,rej)=>{const tx=IDB.transaction(store,mode);const q=fn(tx.objectStore(store));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)})}
+const chain={};
+function persist(rec){
+  const id=rec.id,data=clone(rec);
+  chain[id]=(chain[id]||Promise.resolve()).then(async()=>{
+    if(S.mode==='cloud'){try{await S.col.doc(id).set(data)}catch(e){if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,800+Math.random()*800));await S.col.doc(id).set(data)}else throw e}}
+    else if(S.mode==='local')await idbReq('recs','readwrite',s=>s.put(data));
+  }).catch(e=>{console.error(e);toast('저장 실패: '+(e&&e.message||e))});
+  return chain[id];
+}
+async function removeRec(id){S.recs.delete(id);if(S.mode==='cloud')await S.col.doc(id).delete().catch(()=>{});else if(S.mode==='local')await idbReq('recs','readwrite',s=>s.delete(id)).catch(()=>{})}
+const timers={};
+function dirty(rec,now){rec.updated=Date.now();clearTimeout(timers[rec.id]);if(now)persist(rec);else timers[rec.id]=setTimeout(()=>persist(rec),700)}
+const PKEY='haeche-pending';
+async function pendSet(o){o.t=Date.now();try{localStorage.setItem(PKEY,JSON.stringify(o))}catch(e){}try{if(IDB)await idbReq('imgs','readwrite',s=>s.put(JSON.stringify(o),'__pending'))}catch(e){}}
+async function pendClear(){try{localStorage.removeItem(PKEY)}catch(e){}try{if(IDB)await idbReq('imgs','readwrite',s=>s.delete('__pending'))}catch(e){}}
+async function pendGet(){let v=null;try{v=localStorage.getItem(PKEY)}catch(e){}if(!v&&IDB){try{v=await idbReq('imgs','readonly',s=>s.get('__pending'))}catch(e){}}try{return v?JSON.parse(v):null}catch(e){return null}}
+async function recoverPending(){
+  const pd=await pendGet();if(!pd)return;await pendClear();
+  if(!S.assets||Date.now()-pd.t>30*60000)return;const r=S.recs.get(pd.rec);if(!r)return;
+  let list;try{list=(await S.assets.list()).assets||[]}catch(e){return}
+  const used=new Set();S.recs.forEach(x=>(x.photos||[]).forEach(q=>q&&q.ref&&used.add(q.ref)));
+  const fresh=list.filter(a=>/^image\//.test(a.contentType)&&Date.parse(a.createdAt)>=pd.t-5000&&!used.has('a:'+a.id));
+  if(!fresh.length)return;r.photos=r.photos||[];let n=0;
+  if(pd.op==='add'){for(const a of fresh.slice(0,pd.n||fresh.length)){r.photos.push({ref:'a:'+a.id,cap:''});n++}}
+  else if(r.photos[pd.i]){const a=pd.op==='rot'?fresh[fresh.length-1]:fresh[0];r.photos[pd.i].ref='a:'+a.id;n=1}
+  if(!n)return;r.updated=Date.now();await persist(r);
+  setTimeout(()=>toast(pd.op==='rot'?'끊겼던 사진 회전을 마저 반영했습니다':`끊겼던 사진 ${n}장을 마저 넣었습니다`,4500),800);
+}
+async function putImg(blob){
+  if(S.assets){try{const a=await S.assets.upload(blob);return 'a:'+a.id}catch(e){console.warn('asset upload',e);toast('사진 서버 저장 실패 ('+(e&&(e.code||e.message)||e)+') — 이 기기에만 임시 저장합니다',5000)}}
+  const key='l:'+uid();
+  if(IDB){await idbReq('imgs','readwrite',s=>s.put(blob,key))}
+  imgCache[key]=URL.createObjectURL(blob);return key;
+}
+function imgUrl(ref){if(!ref)return '';if(ref.startsWith('a:'))return '/_blob/'+ref.slice(2);return imgCache[ref]||''}
+async function loadLocalImgs(){if(!IDB)return;try{const keys=await idbReq('imgs','readonly',s=>s.getAllKeys());const vals=await idbReq('imgs','readonly',s=>s.getAll());keys.forEach((k,i)=>{if(vals[i] instanceof Blob)imgCache[k]=URL.createObjectURL(vals[i])})}catch(e){}}
+
+async function compress(file,max=1600,q=.82){
+  let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){bmp=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file)})}
+  const w=bmp.width,h=bmp.height,s=Math.min(1,max/Math.max(w,h));
+  const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',q));
+}
+async function stampify(file){ // 흰 배경 제거
+  const bmp=await createImageBitmap(file);const s=Math.min(1,400/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);
+  const x=c.getContext('2d');x.drawImage(bmp,0,0,c.width,c.height);
+  const d=x.getImageData(0,0,c.width,c.height),p=d.data;
+  for(let i=0;i<p.length;i+=4){const m=Math.min(p[i],p[i+1],p[i+2]);if(m>215)p[i+3]=0;else if(m>170)p[i+3]=Math.round(p[i+3]*(215-m)/45)}
+  x.putImageData(d,0,0);return new Promise(r=>c.toBlob(r,'image/png'));
+}
+
+/* ---------- 데이터 기본값 ---------- */
+const site=()=>S.recs.get('site')||{id:'site',kind:'site'};
+const SAMPLE_SITE={pname:'○○구 ○○동 000-00 해체 공사',addr:'서울시 ○○구 ○○동 000-00',short:'○○동 000-00',sup:'',supOrg:'',supPos:'건축사',con:'',wrk:'',wrkPos:'현장대리인',ptype:'신고',resident:'비상주',above:'',below:''};
+const STAGES=['최초 마감재 철거 전','지붕층 해체 착수 전','중간층 해체 착수 전','지하층 해체 착수 전'];
+const STAGE_FOCUS=['가시설 적정성, 인접도로/보행 안전대책 등 확인','잭서포트 설치상태, 잔재물 반출, 작업자 안전관리 등 확인','해체장비 제원, 해체순서 준수, 도로변 전도방지대책 등 확인','주변 인접건축물 계측관리, 가시설(스트러트 등) 적정성 등 확인'];
+const DEF_ITEMS=[
+ ['공사안내표지 및 CCTV 설치여부','비계 및 가설울타리 설치 확인','해체계획서 준수여부 확인'],
+ ['장비,운전자 적정성 확인','분진·비산방지(살수계획)','잭서포트 설치 확인'],
+ ['장비,운전자 적정성 확인','건축물해체순서 준수여부','잭서포트 반출 확인','폐기물 처리계획 준비 확인'],
+ ['장비이동동선 확인','인접건축물 간섭여부 확인','분진·비산방지(살수계획)']];
+const DEF_NOTES=['','','2층 철거 전',''];
+const SELF_ROWS=[
+ {g:'A',k:'CCTV설치 및 녹화',t:'cctv'},
+ {g:'A',k:'해체공사 안내판',t:'▪공사관련자 및 공무원 연락처 포함 대형 안내판 부착 적정성'},
+ {g:'A',k:'가설울타리',t:'▪도로경계부 등 안전한 가설울타리(EGI, RPP이상) 설치 적정성'},
+ {g:'A',k:'상주감리\n(해체허가 대상)',t:'▪해체공사 감리계약시 상주감리 시행 여부'},
+ {g:'A',k:'착공신고',t:'▪안전점검결과, 총괄 관리 조직도,\n▪현장배치 건설기술인(중장비 기사 포함) 제출\n▪해체공사 계약서 및 감리계약서 제출\n▪직접시공계획서(공사내역서 및 공정표 첨부) 제출'},
+ {g:'A',k:'현장대리인\n상주 의무화',t:'▪해체공사 현장대리인은 전체 공사기간 동안 현장에\n상주하여야 함. (타 현장 중복 배치 금지)'},
+ {g:'B',k:'서류비치 검토',t:'▪직접시공계획서(공사내역서 및 공정표 첨부) 비치\n▪해체계획서 비치'},
+ {g:'B',k:'해체계획서 검토',t:'▪가시설 계획(비계, 펜스, 안전망, CCTV등)\n▪탑재장비 용량 및 이동계획, 램프설치, 잭서포트배치 등\n▪잔재물 처리계획(Slab Open 및 적재높이)\n▪해체공법 및 구조체 해체순서'},
+ {g:'B',k:'사전조사 검토',t:'▪구조물의 현황, 증축 및 개축 등의 이력, 현장점검\n결과 등에 대한 사전조사 결과 유·무'},
+ {g:'B',k:'주변 환경조사',t:'▪건축물의 해체 전 폐기물 반출을 위한 도로사정 및\n인근주변 환경(공해방지 기준치 등)의 조사 등',span:3},
+ {g:'B',k:'',t:'▪전력, 가스, 수도, 광통신 케이블 등 인입관 유무 확인',sub:1},
+ {g:'B',k:'',t:'▪공공이용시설(보행로, 학교, 버스정류장) 연접 여부',sub:1},
+ {g:'B',k:'석면함유재 처리',t:'asb'},
+ {g:'B',k:'안전시설물',t:'▪공사용 가설펜스, 보행자 안전통로, 낙하물 방호 및\n방지망 설치 적정성',span:3},
+ {g:'B',k:'',t:'▪외부비계 설치·시공상태 및 고정 적정성',sub:1},
+ {g:'B',k:'',t:'▪연접한 공공이용시설 안전조치 적정성',sub:1}];
+const SELF_PHOTOS=['가설울타리','보행자 안전통로','방지망 설치','외부비계 현황','CCTV 설치','낙하물 방호','연접 공공이용시설 안전조치','기타 안전조치사항'];
+const LOG_TPL=[
+ ['착공전 안전점검','착공전\n안전점검','- 착공전 안전점검','- 착공전 안전점검'],
+ ['가설공사(비계)','가설공사','- 외부비계 설치 상태\n- 벽이음 설치 확인','- 외부비계 설치 확인\n- 안전작업 확인'],
+ ['필수확인점①','필수확인점\n(최초마감재\n철거전)','- 가시설 적정성\n- 인접도로·보행 안전대책','- 필수확인점 안전점검 실시\n- 점검결과 구청 보고'],
+ ['내부 마감재 철거','해체공사\n(마감재)','- 내부 마감재 철거\n- 폐기물 분리 반출','- 해체계획서 준수 확인\n- 분진·비산방지 확인'],
+ ['필수확인점②','필수확인점\n(지붕층\n해체착수전)','- 잭서포트 설치상태\n- 잔재물 반출\n- 작업자 안전관리','- 필수확인점 안전점검 실시\n- 자치구 집중안전점검 병행'],
+ ['잭서포트','해체공사\n비계공사','- 잭서포트 설치/해체\n- 외부비계 일부철거','- 잭서포트 설치 상태 확인\n- 안전작업 확인'],
+ ['장비 해체','해체공사\n(구조체)','- 장비 반입 및 제원 확인\n- 해체순서 준수\n- 살수 등 비산방지','- 장비·운전원 적정성 확인\n- 해체순서 준수 확인\n- 안전작업 확인'],
+ ['필수확인점③','필수확인점\n(중간층\n해체착수전)','- 해체장비 제원\n- 해체순서 준수\n- 도로변 전도방지대책','- 필수확인점 안전점검 실시\n- 점검결과 구청 보고'],
+ ['폐기물 반출','폐기물\n반출','- 폐기물 반출 및 적재','- 폐기물 처리 확인\n- 도로 청소 상태 확인'],
+ ['부지정리','부지정리','- 해체 후 부지정리\n- 인근 환경 보수','- 부지정리 상태 확인']];
+
+function newRec(kind){
+  const r={id:uid(),kind,date:today(),updated:Date.now()};
+  if(kind==='log')Object.assign(r,{weather:'맑음',rows:[{g:'',c:'',n:''}],special:'',issues:'해당 없음'});
+  if(kind==='photo')Object.assign(r,{title:'',startNo:nextPhotoNo(r.date),fit:'cover',photos:[]});
+  if(kind==='docs')Object.assign(r,{title:'',photos:[]});
+  if(kind==='check'){const st=nextStage();Object.assign(r,{loc:'',stage:st,stages:DEF_ITEMS.map(a=>({note:'',items:a.map(n=>({n,c:'',w:'',s:'',a:''}))})),photos:[]})}
+  if(kind==='selfcheck')Object.assign(r,{addr:'',cctv:'4',recd:'녹화됨',asb:'없음',rows:SELF_ROWS.map((x,i)=>({w:[9,10,11,12,15].includes(i)&&i!==9?'':'○',s:[9,10,11,12,15].includes(i)&&i!==9?'':'○',m:[11,12,15].includes(i)?'해당없음':''})),photos:SELF_PHOTOS.map(l=>({ref:'',cap:l}))});
+  return r;
+}
+const recsOf=k=>[...S.recs.values()].filter(r=>r.kind===k).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.updated-a.updated);
+function nextPhotoNo(d){let m=0;for(const r of recsOf('photo'))if(r.date===d)m=Math.max(m,+r.startNo||0);return m+1}
+const phPages=r=>Math.max(1,Math.ceil((r.photos||[]).length/8));
+const dayOrder=(a,b)=>(+a.startNo||0)-(+b.startNo||0)||(a.updated||0)-(b.updated||0)||(a.id<b.id?-1:1);
+function firstNo(r){let n=1;for(const x of recsOf('photo').filter(x=>x.date===r.date&&x.id!==r.id).sort(dayOrder))if(dayOrder(x,r)<0)n+=phPages(x);return n}
+function nextStage(){const done=recsOf('check').map(r=>+r.stage);if(!done.length)return 0;return Math.min(2,Math.max(...done)+1)}
+
+/* ---------- 서식 렌더 (A4) ---------- */
+const sealHtml=ref=>ref&&imgUrl(ref)?`<span class="seal" style="background-image:url('${esc(imgUrl(ref))}')"></span>`:'';
+function pgLog(r){
+  const s=site();const rows=(r.rows&&r.rows.length?r.rows:[{}]);
+  const h=Math.floor(84/rows.length);
+  return [`<div class="a4 lg">
+  <div class="lb">[별지 제3호 서식]</div>
+  <div class="ttl">공사감리일지</div>
+  <table class="hd"><tr><td style="width:17%">공사감리자</td><td style="width:38%;text-align:right"><span class="sealw">${esc(spaced(s.sup))} <span class="sm">(서명 또는 인)</span>${sealHtml(s.seal)}</span></td><td style="width:12%">감리원</td><td style="text-align:right"><span class="sealw">${esc(spaced(r.staff||''))} <span class="sm">(서명 또는 인)</span></span></td></tr>
+  <tr><td>공사명</td><td colspan="3" style="text-align:center">${esc(s.pname)} &nbsp;&nbsp; ${esc(kDateW(r.date))} &nbsp;&nbsp; 날씨 : ${esc(r.weather)}</td></tr></table>
+  <table class="wk"><tr><td rowspan="${rows.length+1}" class="c wl" style="width:17%">작업사항</td><th style="width:16%">공종</th><th style="width:28%">감리착안사항</th><th>감리내용</th></tr>
+  ${rows.map(x=>`<tr style="height:${h}mm"><td class="c t">${esc(x.g)}</td><td class="t">${esc(x.c)}</td><td class="t">${esc(x.n)}</td></tr>`).join('')}</table>
+  <div class="box" style="height:42mm;border-top:2px solid #000;margin-top:1mm">특기사항<br>${esc(r.special)}</div>
+  <div class="box" style="height:50mm">지적사항 및 처리결과<br>${esc(r.issues)}</div>
+  <div class="how"><div class="h">작성방법</div><ol><li>공종에는 주요공종 및 단위공종을 기재합니다.</li><li>감리착안사항은 공사감리의 주안점 및 점검계획을 기재합니다.</li><li>특기사항은 특별히 명기되어 있지 아니한 내용의 발생·조치사항 등을 기재합니다.</li><li>지적사항 및 처리결과는 재시공 및 공사중지 등 구두 또는 서면에 의한 지시내용과 처리결과를 기재합니다.</li></ol><p>※ 필수확인점에 해당하는 경우에는 반드시 작성하여야 합니다.</p></div>
+  <div class="ft">210㎜×297㎜[일반용지 60g/㎡]</div></div>`];
+}
+const capLines=t=>{t=String(t||'');let em=0;for(const ch of t)em+=ch===' '?.3:/[\x21-\x7e]/.test(ch)?.55:1;return Math.max(1,Math.min(3,Math.ceil(em*10.5*.3528/74)))};
+function pgPhoto(r){
+  const s=site();const ph=r.photos||[];const n=Math.max(1,Math.ceil(ph.length/8));const out=[];
+  const title=r.title||`${s.short||''} 해체공사 현장사진`;
+  for(let p=0;p<n;p++){
+    const cells=[];for(let i=0;i<8;i++)cells.push(ph[p*8+i]||{});
+    let rows='';for(let k=0;k<4;k++){const a=cells[k*2],b=cells[k*2+1];
+      const ex=(Math.max(capLines(a.cap),capLines(b.cap))-1)*4.8,imH=`style="height:${(52-ex).toFixed(1)}mm"`;
+      rows+=`<tr><td class="im" ${imH}>${a.ref?`<div class="img ${r.fit==='contain'||a.fit==='contain'?'ct':''}" style="background-image:url('${esc(imgUrl(a.ref))}')"></div>`:''}</td><td class="im" ${imH}>${b.ref?`<div class="img ${r.fit==='contain'||b.fit==='contain'?'ct':''}" style="background-image:url('${esc(imgUrl(b.ref))}')"></div>`:''}</td></tr><tr><td class="cp">${esc(a.cap)}</td><td class="cp">${esc(b.cap)}</td></tr>`}
+    out.push(`<div class="a4 ps"><div class="pt">${esc(title)}</div><table><tr><th style="text-align:left;width:50%"># 현장 사진 - ${String(firstNo(r)+p).padStart(3,'0')}</th><th style="text-align:right"># ${esc(kDate(r.date))}</th></tr>${rows}</table></div>`)}
+  return out;
+}
+const HOW2=`<div class="how"><div class="h">작성방법</div><p>1. 안전점검표에는 다음 각 호의 내용을 포함하여야 함</p><p>&nbsp;가. 하부보강 잭서포트의 재원 및 설치 간격 &nbsp; 나. 하부보강 잭서포트 적용 층수</p><p>&nbsp;다. 해체장비 이동구간, 잔재물 적재 높이 및 하중 &nbsp; 라. 해당 보강 상세도면</p><p>2. 세부 검사항목은 해체작업순서에 따른 공사 주요사항과 잔재물의 허용범위를 기재</p><p>&nbsp;* (예시) 하부보강 층수: 몇 개 층까지 잭서포트를 유지하는 지 (구조안전성 검토 보고서 확인)</p><p>3. 조치사항은 부적합사항에 대한 작업요청 사항을 기입하되, 반드시 수정ㆍ보완사항을 표시</p><p>※ 현장여건에 따라 안전점검표에 명시된 필수확인점의 변경이 필요한 경우 해체작업자 및 관리자와 협의하여 변경할 수 있음</p><p><b>* 해체시공자 주의사항</b></p><p>&nbsp;가. 안전가시설 설치 완료 후 : 가설울타리, CCTV 설치, 외부비계 조립, 연접한 공공이용시설 안전조치 등을 조치하고 자체안전점검을 시행하고 착공신고시 자체 안전점검표를 제출하여야 함</p><p>&nbsp;나. 지붕층 해체 착수 전 : 자치구 집중안전점검과 병행 추진. 반드시 지붕층 해체 착수, 최초 해체장비 사용일의 7일전 구청 인허가권자에게 일정 통보</p><p>&nbsp;다. 중간층 해체 착수 전 : 최소 3개층마다 1회 이상 점검 필요. 해체공사 공법 전환 층이 있는 경우 해당층 해체 착수 전</p><p><b>* 해체공사감리자 주의사항</b></p><p>&nbsp;- 필수확인점 안전점검 이후 구청 인허가권자에게 즉시 점검결과를 보고하여 공정 공유 (점검표 메일 송부, 점검사진 첨부).</p></div>`;
+function pgCheck(r){
+  const s=site();const cur=+r.stage;
+  let body='';
+  (r.stages||[]).forEach((st,i)=>{
+    const c=i===cur;
+    body+=`<tr class="${c?'cur curh':''}"><td class="sg" style="${c?'font-weight:800;border-left:2.4px solid #000':''}">${i+1}. ${STAGES[i]}</td><td>${esc(st.note||(c?'금회점검':''))}</td><td></td><td></td><td style="${c?'border-right:2.4px solid #000':''}"></td></tr>`;
+    const its=st.items.length?st.items:[{}];
+    its.forEach((it,j)=>{const last=c&&j===its.length-1;const bb=last?'border-bottom:2.4px solid #000;':'';
+      body+=`<tr class="${c?'cur':''}"><td style="${c?'border-left:2.4px solid #000;':''}${bb}">&nbsp;* ${esc(it.n)}</td><td class="cc" style="${bb}">${esc(it.c)}</td><td class="cc" style="${bb}">${esc(it.w)}</td><td class="cc" style="${bb}">${esc(it.s)}</td><td class="cc" style="${c?'border-right:2.4px solid #000;':''}${bb}">${esc(it.a)}</td></tr>`});
+  });
+  const p1=`<div class="a4 ck"><p class="lb2">■ 서울특별시 해체공사장 총괄 운영지침 [별지 제2호서식] (2-1)</p><p class="lb2">※「건축물 해체계획서의 작성 및 감리업무 등에 관한 기준」(국토교통부 고시 제2022-446호)</p>
+  <div class="ttl">해체공사 안전점검표</div><p class="st">공사감리 필수확인점 안전점검</p><p class="sst">1-1) 안전점검표</p>
+  <table class="inf"><colgroup><col style="width:13%"><col style="width:17.5%"><col style="width:14%"><col style="width:20.5%"><col></colgroup><tr><td class="gh">점검일자</td><td class="cc">${esc(dotDate(r.date))}</td><td class="gh">점검위치</td><td class="cc">${esc(r.loc||s.short)}</td><td class="sg2"><div class="sgl"><span class="k">감 리 자</span><span class="v">${esc(spaced(s.sup))}</span><span class="sealw">(서명)${sealHtml(s.seal)}</span></div><div class="sgl"><span class="k">해체작업자</span><span class="v">${esc(spaced(s.wrk))}</span><span class="sealw">(서명)${sealHtml(s.wseal)}</span></div></td></tr></table>
+  <table class="bd"><colgroup><col style="width:30.5%"><col style="width:14%"><col style="width:20.5%"><col style="width:20.5%"><col></colgroup><tr class="hd"><td rowspan="2">검사항목</td><td rowspan="2">검사기준<br>(허용범위)</td><td colspan="2">검사결과</td><td rowspan="2">조치사항</td></tr><tr class="hd"><td>해체작업자</td><td>감리자</td></tr><tr><td colspan="5" class="nt">※ 안전가시설 설치 후 자체 안전점검 시행하고, 허가권자에게 착공신고·승인 후 해체 시행</td></tr>${body}</table>${HOW2}</div>`;
+  const out=[p1];const ph=r.photos||[];const n=Math.max(1,Math.ceil(ph.length/6));
+  for(let p=0;p<n;p++){let cells='';for(let i=0;i<6;i++){const x=ph[p*6+i]||{};const no=p*6+i+1;
+      cells+=`<div class="cell"><div class="h">${no}. 점검사항(사진/내용)</div><div class="img${x.fit==='contain'?' ct':''}" style="${x.ref?`background-image:url('${esc(imgUrl(x.ref))}')`:''}"></div><div class="c">○ 내용 : ${esc(x.cap)}</div></div>`}
+    out.push(`<div class="a4 ck"><p class="lb2">■ 서울특별시 해체공사장 총괄 운영지침 [별지 제2호서식] (2-2)</p><p class="sst" style="margin-top:3mm">1-2) 점검 주요 사진</p><div class="grid">${cells}</div></div>`)}
+  return out;
+}
+function pgSelf(r){
+  const s=site();let rows='';let gA=SELF_ROWS.filter(x=>x.g==='A').length,gB=SELF_ROWS.length-gA;
+  SELF_ROWS.forEach((x,i)=>{const v=(r.rows||[])[i]||{};
+    let t=x.t==='cctv'?`▪CCTV 설치 개소 [ ${esc(r.cctv)}개소 ], 녹화여부 [ ${esc(r.recd)} ]`:x.t==='asb'?`▪기관석면조사결과(사본) [ ${r.asb==='있음'?'○':' '} ] 있음 [ ${r.asb==='없음'?'○':' '} ] 없음`:br(x.t);
+    rows+=`<tr>${i===0?`<td rowspan="${gA}" class="g">해체<br>허가<br>조건<br>이행<br>여부</td>`:''}${i===gA?`<td rowspan="${gB}" class="g">현<br><br>장<br><br>점<br><br>검<br><br><br>사<br><br>항</td>`:''}${x.sub?'':`<td class="k" ${x.span?`rowspan="${x.span}"`:''}>${br(x.k)}</td>`}<td>${t}</td><td class="cc">${esc(v.w)}</td><td class="cc">${esc(v.s)}</td><td style="font-size:8pt">${esc(v.m)}</td></tr>`});
+  const p1=`<div class="a4 sf"><p class="lb" style="font-size:9pt">■ 서울특별시 해체공사장 총괄 운영지침 [별지 제3호서식] (3-1)</p>
+  <div class="ttl">서울시 해체공사 착공신고 자체 안전점검표</div>
+  <div class="ad">○ 현장 주소 : ${esc(r.addr||s.addr)}</div>
+  <table><tr class="hd"><td colspan="6">안전관리 체크리스트 <span style="float:right">(앞쪽)</span></td></tr>
+  <tr class="gh"><td colspan="2" rowspan="2" style="width:24%">점검항목</td><td rowspan="2">해체계획서 검토 및 현장점검 내용</td><td colspan="3">점검결과</td></tr>
+  <tr class="gh"><td>시공자</td><td>감리자</td><td style="width:13%">내용</td></tr>${rows}</table>
+  <div class="cf">위 사실을 확인함.</div><div class="dt">${esc(kDate(r.date))}</div>
+  <div class="sg"><b>점검자</b><span>소속 : (시공자)<br>${esc(s.con)}</span><span>직 : ${esc(s.wrkPos)}</span><span class="sealw">성명 : ${esc(spaced(s.wrk))} (인 또는 날인)${sealHtml(s.wseal)}</span>
+  <b>점검자</b><span>소속 : (감리자)<br>${esc(s.supOrg)}</span><span>직 : ${esc(s.supPos)}</span><span class="sealw">성명 : ${esc(spaced(s.sup))} (인 또는 날인)${sealHtml(s.seal)}</span></div></div>`;
+  const cells=(r.photos||[]).map(x=>`<div class="cell"><div class="h">${esc(x.cap)}</div>${x.ref?`<div class="img${x.fit==='contain'?' ct':''}" style="background-image:url('${esc(imgUrl(x.ref))}')"></div>`:`<div class="img" style="display:flex;align-items:center;justify-content:center;font-size:11pt">${esc(x.note||'')}</div>`}</div>`).join('');
+  return [p1,`<div class="a4 sf"><p class="lb" style="font-size:9pt">■ 서울특별시 해체공사장 총괄 운영지침 [별지 제3호서식] (3-2)</p><div style="font-weight:800;font-size:12pt;margin-top:3mm">□ 안전조치 사진</div><div class="grid">${cells}</div></div>`];
+}
+function pgDocs(r){
+  const s=site();const ph=r.photos||[];const head=r.head||`${s.short||''} 해체공사 현장사진`;
+  if(!ph.length)return [`<div class="a4 dc"><div class="pt">${esc(head)}</div><div class="dbox" style="display:flex;align-items:center;justify-content:center;color:#888">첨부할 서류 사진을 올려 주세요</div></div>`];
+  return ph.map(x=>`<div class="a4 dc"><div class="pt">${esc(head)}</div>${x.cap?`<div class="cp">■ ${esc(x.cap)}</div>`:''}<div class="dbox"><div class="img" style="background-image:url('${esc(imgUrl(x.ref))}')"></div></div></div>`);
+}
+const PAGES={log:pgLog,photo:pgPhoto,check:pgCheck,selfcheck:pgSelf,docs:pgDocs};
+const KNAME={log:'감리일지',photo:'현장사진대지',check:'필수확인점 점검표',selfcheck:'착공 자체안전점검표',docs:'첨부서류'};
+function recLabel(r){
+  if(r.kind==='log')return `${dotDate(r.date)} 감리일지 · ${((r.rows||[])[0]?.g||'').replace(/\n/g,' ')||'(공종 미입력)'}`;
+  if(r.kind==='photo'){const f=firstNo(r),l=f+phPages(r)-1;return `${dotDate(r.date)} 사진대지 ${String(f).padStart(3,'0')}${l>f?'~'+String(l).padStart(3,'0'):''} · ${(r.photos||[]).length}장`}
+  if(r.kind==='docs')return `${dotDate(r.date)} 첨부서류 · ${r.title||'(제목 없음)'} · ${(r.photos||[]).length}쪽`;
+  if(r.kind==='check')return `${dotDate(r.date)} 필수확인점 ${+r.stage+1}. ${STAGES[+r.stage]}`;
+  if(r.kind==='selfcheck')return `${dotDate(r.date)} 착공신고 자체안전점검표`;
+  return r.id;
+}
+
+/* ---------- 미리보기 ---------- */
+let pvT;
+function renderPreview(){const box=$('#pvs');if(!box)return;const r=S.recs.get(S.cur[S.tab]);if(!r){box.innerHTML='';return}
+  const pages=PAGES[r.kind](r);box.innerHTML=pages.map(p=>`<div class="pv">${p}</div>`).join('');fitPv();$('#pvCount').textContent=pages.length+'쪽'}
+function schedPv(){clearTimeout(pvT);pvT=setTimeout(renderPreview,250)}
+function fitPv(){const box=$('#pvs');if(!box)return;const w=box.clientWidth-10;const sc=Math.min(1,w/794);
+  box.querySelectorAll('.pv').forEach(p=>{p.style.width=794*sc+'px';p.style.height=1123*sc+'px';p.firstElementChild.style.transform=`scale(${sc})`})}
+const ro=new ResizeObserver(()=>fitPv());
+
+/* ---------- 폼 ---------- */
+const fld=(lab,p,o={})=>{const r=S.recs.get(S.cur[S.tab])||site();const v=getP(o.src||r,p)??'';
+  if(o.type==='area')return `<label class="f"><span>${lab}</span><textarea data-p="${p}" rows="${o.rows||3}" placeholder="${esc(o.ph||'')}">${esc(v)}</textarea></label>`;
+  if(o.type==='sel')return `<label class="f"><span>${lab}</span><select data-p="${p}">${o.opts.map(x=>`<option ${String(x)===String(v)?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
+  return `<label class="f"><span>${lab}</span><input data-p="${p}" type="${o.type||'text'}" value="${esc(v)}" placeholder="${esc(o.ph||'')}" ${o.list?`list="${o.list}"`:''}></label>`};
+
+const phTools=(x,i)=>`<div class="acts" style="margin-top:4px"><button data-act="rot" data-d="-1" data-i="${i}" style="flex:1;font-size:13px" aria-label="왼쪽으로 회전">↺</button><button data-act="rot" data-d="1" data-i="${i}" style="flex:1;font-size:13px" aria-label="오른쪽으로 회전">↻</button>${S.recs.get(S.cur[S.tab])?.kind==='docs'?'':`<button data-act="fitph" data-i="${i}" style="flex:1;font-size:13px">${x.fit==='contain'?'꽉 채우기':'전체 보이기'}</button>`}</div>`;
+async function rotateRef(ref,d=1){
+  const url=imgUrl(ref);if(!url)throw new Error('사진을 찾을 수 없습니다');
+  const blob=await (await fetch(url)).blob();
+  let bmp;try{bmp=await createImageBitmap(blob)}catch(e){bmp=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(blob)})}
+  const c=document.createElement('canvas');c.width=bmp.height;c.height=bmp.width;const g=c.getContext('2d');
+  if(d>0){g.translate(c.width,0);g.rotate(Math.PI/2)}else{g.translate(0,c.height);g.rotate(-Math.PI/2)}g.drawImage(bmp,0,0);
+  const out=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));return putImg(out);
+}
+function photoEditor(r,fixed){
+  const ph=r.photos||[];
+  const items=ph.map((x,i)=>`<div class="ph"><div class="th${x.fit==='contain'?' ct':''}" style="${x.ref?`background-image:url('${esc(imgUrl(x.ref))}')`:''}">${x.ref?'':(fixed?'사진 없음':'')}</div>
+   ${fixed?`<div style="font-size:13px;font-weight:700;margin-bottom:4px">${esc(x.cap)}</div><div class="acts"><span class="btn file sm" style="flex:1;justify-content:center;min-height:32px;font-size:13px">${x.ref?'바꾸기':'사진 선택'}<input type="file" accept="image/*" data-act="slot" data-i="${i}"></span>${x.ref?`<button data-act="clrslot" data-i="${i}">비우기</button>`:''}</div>${x.ref?phTools(x,i):''}${x.ref?'':`<input data-p="photos.${i}.note" value="${esc(x.note||'')}" placeholder="사진 없을 때 문구 (예: 해당 없음)" style="margin-top:4px">`}`
+   :`<input data-p="photos.${i}.cap" value="${esc(x.cap)}" placeholder="${r.kind==='check'?'점검 내용':r.kind==='docs'?'서류 제목 (쪽 위에 표시, 예: 02 백호 건설기계 등록증)':'사진 설명'}"><div class="acts"><button data-act="up" data-i="${i}" aria-label="앞으로">◀</button><button data-act="down" data-i="${i}" aria-label="뒤로">▶</button><button data-act="delph" data-i="${i}" class="warn" aria-label="삭제">✕</button></div>${x.ref?phTools(x,i):''}`}</div>`).join('');
+  return `${fixed&&S.assets?`<div class="bar" style="margin-bottom:8px"><button data-act="gallery">올린 사진 다시 넣기 (빈 칸부터 채움)</button></div>`:''}${fixed?'':`<div class="drop" id="drop">사진을 여기로 끌어 놓거나 <span class="btn file" style="display:inline-flex;min-height:40px">사진 추가 (여러 장)<input type="file" accept="image/*" multiple data-act="addph"></span>${S.assets?` <button data-act="gallery" style="min-height:40px">올린 사진 다시 넣기</button>`:''}<div class="muted" style="margin-top:6px">${r.kind==='docs'?'사진 한 장이 A4 한 쪽이 됩니다.':'현장사진대지는 8장, 점검사진은 6장마다 A4 한 쪽이 됩니다.'} 사진은 자동으로 줄여서 저장됩니다.</div></div>`}<div class="photos">${items}</div>`;
+}
+
+function formLog(r){
+  const prev=recsOf('log').find(x=>x.id!==r.id&&x.date<=r.date);
+  return `<div class="card"><h2>공사감리일지 (별지 제3호 서식)</h2>
+  <div class="g2">${fld('일자','date',{type:'date'})}${fld('날씨','weather',{list:'wl'})}${fld('감리원 (있으면)','staff')}</div>
+  <datalist id="wl"><option>맑음</option><option>구름많음</option><option>흐림</option><option>비</option><option>눈</option><option>맑음(강풍)</option></datalist>
+  <div class="muted" style="margin-bottom:6px">빠른 입력 (첫째 줄에 채웁니다)</div>
+  <div class="chips">${LOG_TPL.map((t,i)=>`<button data-act="tpl" data-i="${i}">${t[0]}</button>`).join('')}${prev?`<button data-act="copyprev" data-id="${prev.id}">이전 일지(${dotDate(prev.date)}) 내용 복사</button>`:''}</div>
+  ${(r.rows||[]).map((x,i)=>`<div class="card" style="padding:10px;background:var(--bg)"><div class="g2">${fld('공종','rows.'+i+'.g',{type:'area',rows:3})}${fld('감리착안사항','rows.'+i+'.c',{type:'area',rows:3})}${fld('감리내용','rows.'+i+'.n',{type:'area',rows:3})}</div>${r.rows.length>1?`<button class="sm warn" data-act="delrow" data-i="${i}">이 줄 삭제</button>`:''}</div>`).join('')}
+  <button class="sm" data-act="addrow">＋ 작업사항 줄 추가</button>
+  <div style="margin-top:12px">${fld('특기사항','special',{type:'area',rows:4,ph:'예: 12/14(월) 200W 백호 반입 및 해체작업 예정'})}${fld('지적사항 및 처리결과','issues',{type:'area',rows:3})}</div></div>`;
+}
+function formPhoto(r){
+  return `<div class="card"><h2>현장사진대지</h2><div class="g2">${fld('촬영일자','date',{type:'date'})}<label class="f"><span>사진 번호</span><input readonly value="${(()=>{const f=firstNo(r),l=f+phPages(r)-1;return String(f).padStart(3,'0')+(l>f?' ~ '+String(l).padStart(3,'0'):'')})()} (날짜마다 001부터 자동)"></label>${fld('사진 맞춤','fit',{type:'sel',opts:['cover','contain']})}</div>
+  ${fld('제목 (비우면 현장정보로 자동)','title',{ph:`${site().short||'현장'} 해체공사 현장사진`})}
+  <p class="muted" style="margin-top:0">사진 맞춤: cover는 칸을 꽉 채우고(가장자리 약간 잘림), contain은 사진 전체를 보여줍니다.</p>${photoEditor(r)}</div>`;
+}
+function formCheck(r){
+  const cur=+r.stage;
+  return `<div class="card"><h2>필수확인점 안전점검표 (별지 제2호서식)</h2>
+  <div class="g2">${fld('점검일자','date',{type:'date'})}${fld('점검위치 (비우면 현장 약칭)','loc',{ph:site().short||''})}<label class="f"><span>이번 점검 단계</span><select data-p="stage">${STAGES.map((s,i)=>`<option value="${i}" ${i===cur?'selected':''}>${i+1}. ${s}</option>`).join('')}</select></label></div>
+  <p class="muted" style="margin-top:0">국토부 기준: ${STAGE_FOCUS[cur]}</p>
+  <div class="chips"><button data-act="allok">이번 단계 결과 ‘이상없음’ 채우기</button><button data-act="mail">구청 보고 메일 문안</button><button data-act="bundle">보고용 묶음 PDF (점검표+같은 날 사진대지·첨부서류)</button></div>
+  <div id="mailbox"></div>
+  <h3 style="margin-bottom:4px">1-1) 안전점검표 <span class="muted" style="font-weight:400;font-size:13px">— 서식과 같은 모양입니다. 칸을 눌러 바로 적으세요. (휴대폰은 옆으로 밀어서 보기)</span></h3>
+  <div class="ckwrap"><table class="cked"><colgroup><col style="width:34%"><col style="width:15%"><col style="width:16%"><col style="width:16%"><col></colgroup>
+  <thead><tr><th rowspan="2">검사항목</th><th rowspan="2">검사기준<br>(허용범위)</th><th colspan="2">검사결과</th><th rowspan="2">조치사항</th></tr><tr><th>해체작업자</th><th>감리자</th></tr></thead>
+  ${(r.stages||[]).map((st,i)=>`<tbody class="${i===cur?'cur':''}"><tr class="sg"><td class="sgn">${i+1}. ${STAGES[i]}${i===cur?' <span style="color:var(--acc)">· 이번 점검</span>':''}</td><td><input data-p="stages.${i}.note" value="${esc(st.note||'')}" placeholder="${i===cur?'금회점검':(DEF_NOTES[i]||'')}" aria-label="${i+1}단계 단계 표시"></td><td colspan="3"><div class="tools"><button data-act="addit" data-i="${i}">＋ 항목 추가</button><button data-act="restit" data-i="${i}">기본 항목 복구</button></div></td></tr>
+   ${st.items.map((it,j)=>`<tr><td class="nm"><span style="padding-left:6px">*</span><input data-p="stages.${i}.items.${j}.n" value="${esc(it.n)}" aria-label="검사항목"><button class="dl warn" data-act="delit" data-i="${i}" data-j="${j}" aria-label="항목 삭제">✕</button></td><td><input data-p="stages.${i}.items.${j}.c" value="${esc(it.c)}" aria-label="검사기준"></td><td><input data-p="stages.${i}.items.${j}.w" value="${esc(it.w)}" aria-label="해체작업자 결과"></td><td><input data-p="stages.${i}.items.${j}.s" value="${esc(it.s)}" aria-label="감리자 결과"></td><td><input data-p="stages.${i}.items.${j}.a" value="${esc(it.a)}" aria-label="조치사항"></td></tr>`).join('')}</tbody>`).join('')}
+  </table></div>
+  <h3>1-2) 점검 주요 사진</h3>${photoEditor(r)}</div>`;
+}
+function formSelf(r){
+  return `<div class="card"><h2>착공신고 자체 안전점검표 (별지 제3호서식)</h2>
+  <div class="g2">${fld('점검일자','date',{type:'date'})}${fld('CCTV 설치 개소','cctv')}${fld('녹화여부','recd')}${fld('기관석면조사결과','asb',{type:'sel',opts:['없음','있음']})}</div>
+  ${fld('현장 주소 (비우면 현장정보)','addr',{ph:site().addr||''})}
+  <div class="chips"><button data-act="selfall">시공자·감리자 모두 ○</button></div>
+  <div class="srow ith" style="font-weight:700"><div>점검항목</div><div>시공자</div><div>감리자</div><div>내용</div></div>
+  ${SELF_ROWS.map((x,i)=>`<div class="srow"><div>${x.k?`<b>${esc(x.k.replace(/\n/g,' '))}</b><br>`:''}<span class="muted">${x.t==='cctv'?'CCTV 개소·녹화여부':x.t==='asb'?'기관석면조사결과':esc(x.t.replace(/\n/g,' '))}</span></div>
+   <select data-p="rows.${i}.w">${['○','×','△',''].map(o=>`<option value="${o}" ${(r.rows[i]||{}).w===o?'selected':''}>${o||'-'}</option>`).join('')}</select>
+   <select data-p="rows.${i}.s">${['○','×','△',''].map(o=>`<option value="${o}" ${(r.rows[i]||{}).s===o?'selected':''}>${o||'-'}</option>`).join('')}</select>
+   <input data-p="rows.${i}.m" value="${esc((r.rows[i]||{}).m)}" placeholder="내용"></div>`).join('')}
+  <h3>3-2) 안전조치 사진</h3>${photoEditor(r,true)}</div>`;
+}
+function formDocs(r){
+  return `<div class="card"><h2>첨부서류 (A4 한 쪽에 한 장)</h2><p class="muted" style="margin-top:0">작업자 자격증, 건설기계 등록증·검사증, 보험증권, 교육 이수증처럼 한 쪽 전체로 넣을 서류를 올리세요. 12/08 지붕층 보고서 뒤에 붙은 서류처럼, 쪽 위에 현장 제목과 서류 제목을 두고 서류 사진 한 장이 A4 한 쪽을 채웁니다. 필수확인점 ‘보고용 묶음 PDF’에서 점검표·사진대지 뒤에 붙습니다.</p>
+  <div class="g2">${fld('날짜','date',{type:'date'})}${fld('서류 묶음 이름','title',{ph:'예: 02 백호 장비·운전원 서류'})}</div>
+  ${fld('쪽 머리글 (비우면 현장 사진대지 제목)','head',{ph:`${site().short||'현장'} 해체공사 현장사진`})}
+  ${photoEditor(r)}</div>`;
+}
+const FORMS={log:formLog,photo:formPhoto,check:formCheck,selfcheck:formSelf,docs:formDocs};
+
+function docView(kind){
+  const list=recsOf(kind);
+  if(!S.cur[kind]||!S.recs.get(S.cur[kind]))S.cur[kind]=list[0]?.id;
+  const r=S.recs.get(S.cur[kind]);
+  const bar=`<div class="bar"><select id="recSel" aria-label="기록 선택">${list.length?list.map(x=>`<option value="${x.id}" ${x.id===S.cur[kind]?'selected':''}>${esc(recLabel(x))}</option>`).join(''):'<option>작성된 기록이 없습니다</option>'}</select>
+   <button class="pri" data-act="new">＋ 새 ${KNAME[kind]}</button>${r?`<button data-act="dup">복제</button><button data-act="del" class="warn">삭제</button>`:''}</div>`;
+  if(!r)return bar+`<div class="card"><p>아직 작성한 ${KNAME[kind]}가 없습니다. ‘새 ${KNAME[kind]}’를 눌러 시작하세요.</p>${site().pname?'':'<p class="muted">먼저 <a href="#site">현장정보</a>를 입력하면 모든 서식에 자동으로 들어갑니다.</p>'}</div>`;
+  return bar+`<div class="cols"><div id="ed">${FORMS[kind](r)}</div><div class="prev"><div class="pvhd"><b>A4 미리보기 <span class="muted" id="pvCount"></span></b><button class="pri" data-act="pdf">PDF 저장</button>${S.canPrint?'<button data-act="print">인쇄</button>':''}</div><div class="pvs" id="pvs"></div></div></div>`;
+}
+
+function siteView(){
+  const s=site();
+  const sealBox=(p,lab)=>`<div class="ph" style="max-width:220px"><div class="th" style="aspect-ratio:1;background-color:#fff;background-size:contain;${s[p]?`background-image:url('${esc(imgUrl(s[p]))}')`:''}">${s[p]?'':'없음'}</div><div style="font-size:13px;font-weight:700;margin-bottom:4px">${lab}</div><div class="acts"><span class="btn file" style="flex:1;justify-content:center;min-height:32px;font-size:13px">이미지 선택<input type="file" accept="image/*" data-act="seal" data-k="${p}"></span>${s[p]?`<button data-act="clrseal" data-k="${p}">지우기</button>`:''}</div></div>`;
+  return `<div class="card"><h2>현장정보 — 한 번 입력하면 모든 서식에 들어갑니다</h2>
+  <div class="g2">${fld('공사명 (감리일지)','pname',{src:s,ph:SAMPLE_SITE.pname})}${fld('현장 주소','addr',{src:s,ph:SAMPLE_SITE.addr})}${fld('현장 약칭 (점검위치·사진대지 제목)','short',{src:s,ph:SAMPLE_SITE.short})}</div>
+  <h3>감리자</h3><div class="g2">${fld('성명','sup',{src:s})}${fld('소속 (사무소)','supOrg',{src:s})}${fld('직','supPos',{src:s})}</div>
+  <h3>시공자 · 해체작업자</h3><div class="g2">${fld('시공사','con',{src:s})}${fld('해체작업자(현장대리인) 성명','wrk',{src:s})}${fld('직','wrkPos',{src:s})}</div>
+  <h3>건축물 · 감리 구분</h3><div class="g2">${fld('해체 구분','ptype',{src:s,type:'sel',opts:['신고','허가']})}${fld('감리 형태','resident',{src:s,type:'sel',opts:['비상주','상주']})}${fld('지상 층수','above',{src:s,type:'number'})}${fld('지하 층수','below',{src:s,type:'number'})}${fld('착공일','start',{src:s,type:'date'})}</div>
+  <h3>구청 보고</h3><div class="g2">${fld('구청 담당 부서/담당자','gu',{src:s,ph:'예: 관악구청 건축과 OOO 주무관'})}${fld('담당자 이메일','guMail',{src:s,type:'email'})}</div>
+  <h3>도장 · 서명 이미지</h3><p class="muted" style="margin-top:0">도장을 흰 종이에 찍어 촬영한 사진도 됩니다. 흰 배경은 자동으로 투명하게 처리됩니다.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">${sealBox('seal','감리자 도장')}${sealBox('wseal','해체작업자 도장/서명')}</div></div>`;
+}
+
+/* ---------- 단계별 업무 ---------- */
+function guideView(){
+  const s=site();const ck=recsOf('check');const sc=recsOf('selfcheck');const logs=recsOf('log');const t=today();
+  const doneCk=i=>ck.filter(r=>+r.stage===i&&((r.photos||[]).length||(r.stages[i].items||[]).some(it=>it.w||it.s))).map(r=>dotDate(r.date)).sort();
+  const btn=(k,lab)=>`<button class="sm" data-act="go" data-k="${k}">${lab}</button>`;
+  const lst=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  const noBase=s.below!==undefined&&s.below!==''&&+s.below===0;
+  const st=[
+   {t:'해체계획서 검토 · 감리계약',w:'감리자 지정 후 착공 전',d:['해체계획서 적정성 검토: 해체순서·공법, 구조안전계획, 안전점검계획(필수확인점) 포함 여부','동영상 촬영계획서 제출 여부 확인 (서울시 해체공사 동영상 촬영 매뉴얼)','근거: 운영지침 2-4, 국토부 기준 제21조'],f:['[별지 제1호] 해체계획서 작성(검토) 확인서 — 작성·검토자 서식, 감리자는 내용 확인']},
+   {t:'착공 전 안전교육 이수',w:'착공신고 전, 매년 1회',d:['대상: 해체공사 시공자(현장대리인), 해체공사 감리자','자치구 집합교육 또는 서울시 평생학습포털 온라인, 2시간 이상','교육 수료증을 착공신고서에 첨부'],f:['교육 수료증']},
+   {t:'안전가시설 설치 후 자체 안전점검',w:'가시설 완료 후, 착공신고 전',done:sc.length?`작성 ${sc.map(r=>dotDate(r.date)).join(', ')}`:'',d:['CCTV 설치·녹화, 해체공사 안내판, 가설울타리(EGI·RPP 이상), 외부비계, 낙하물 방호, 연접 공공이용시설 안전조치','시공자와 감리자가 함께 점검하고 서명·날인'],f:['[별지 제3호] 착공신고 자체 안전점검표 '+btn('selfcheck','작성하기')]},
+   {t:'해체공사 착공신고 (관리자 → 구청)',w:'자체점검 후',d:['관리자가 착공신고서 제출, 구청이 현장점검 후 7일 내 처리','첨부: 해체공사·감리 계약서 사본, 자체 안전점검표, 직접시공계획서(공사내역서·예정공정표)','착공신고 확인증 [별지 제5호] 수령 후 해체 착수'],f:['[별지 제4호] 착공신고서 (관리자)','[별지 제6호] 직접시공계획서 (시공자)']},
+   {cp:0,t:'필수확인점 ① 최초 마감재 철거 전',w:'내부 마감재 철거 착수 전',d:['국토부 기준: '+STAGE_FOCUS[0],'점검 후 구청 담당자에게 즉시 서면(이메일) 보고, 현장전경·점검부위·보완부위 사진 첨부','사진·동영상 촬영 (촬영일자 표시, 같은 장소에서)']},
+   {cp:1,t:'필수확인점 ② 지붕층 해체 착수 전',w:'최상층 골조 해체 전',d:['국토부 기준: '+STAGE_FOCUS[1],'자치구 집중안전점검 병행','시공자는 지붕층 해체 착수·백호 등 장비 최초 사용 7일 전까지 구청과 감리자에게 일정 통보']},
+   {cp:2,t:'필수확인점 ③ 중간층 해체 착수 전',w:'최소 3개층마다 1회 이상, 공법전환층은 해당층 착수 전',d:['국토부 기준: '+STAGE_FOCUS[2],'검측촬영: 중간층 3개층마다 1회 이상, 공법전환층 착수 전','장비 미탑재(지상장비) 현장: 지상 해체범위 50% 완료 시와 마지막 구역 해체 시 검측촬영']},
+   {cp:3,t:'필수확인점 ④ 지하층 해체 착수 전',w:noBase?'지하층 없음 — 해당 없음':'지하층 해체 착수 전',d:['국토부 기준: '+STAGE_FOCUS[3],'지하층이 있는 공사는 매 층 검측촬영 권고']},
+   {t:'해체 완료',w:'폐기물 반출 완료 후',d:['해체감리완료보고서 작성 → 관리자가 30일 이내 해체공사 완료신고 (시행규칙 별지 제10호)','완료신고 시 추가 제출: 검측촬영 영상 편집본, 상시촬영(CCTV) 영상보관 확인서','촬영영상 보관: 완료신고일부터 90일 (서울시 매뉴얼, 법정 30일)','부지정리, 인근 환경 보수·보상 이행 확인'],f:['해체감리완료보고서']}];
+  const html=st.map((x,i)=>{let cls='',tag='';
+    if(x.cp!==undefined){const d=doneCk(x.cp);cls=d.length?'done':'cp';tag=d.length?`<span class="tag ok">점검 ${d.join(', ')}</span>`:'<span class="tag">필수확인점</span>';
+      x.f=['[별지 제2호] 해체공사 안전점검표(감리 필수확인점) + 점검 주요사진 '+btn('check:'+x.cp,'작성하기'),'현장사진대지 '+btn('photo','작성하기'),'첨부서류 (장비·운전원 서류 등, A4 한 쪽씩) '+btn('docs','넣기'),'감리일지 '+btn('log','작성하기')]}
+    else if(x.done){cls='done';tag=`<span class="tag ok">${x.done}</span>`}
+    return `<div class="step ${cls}"><div class="n">${i+1}</div><div><h3>${x.t} ${tag}</h3><div class="muted">${x.w}</div>${lst(x.d)}${x.f?`<div><b style="font-size:14px">필요 서식</b>${lst(x.f)}</div>`:''}</div></div>`}).join('');
+  const todayLog=logs.find(r=>r.date===t);const nextCp=[0,1,2,3].find(i=>!doneCk(i).length);
+  return `<div class="card" style="margin-bottom:14px;border-left:5px solid var(--acc)"><div style="font-size:18px;font-weight:800;margin-bottom:6px">해체공사감리 서식작성 앱</div><div style="line-height:1.8">버전 : 2026.12.14 13:35<br>작성자 : (주)유용준건축사사무소<br><b>대한민국 건축사 무료사용 가능</b></div><div class="muted" style="margin-top:6px;font-size:13px">자료는 이 기기(PC·휴대폰)의 이 브라우저에만 저장됩니다. 다른 기기로 옮기거나 보관하려면 ‘출력·백업’ 탭에서 백업 파일을 저장하세요.</div></div><div class="hero"><div class="card"><div class="muted">${esc(s.pname||'현장정보를 먼저 입력하세요')}</div><div class="big" style="margin:6px 0 10px">${nextCp===undefined?'필수확인점 4단계 점검을 모두 기록했습니다':`다음 필수확인점: ${nextCp+1}. ${STAGES[nextCp]}`}</div>
+   <div class="chips">${todayLog?`<button data-act="open" data-id="${todayLog.id}">오늘 감리일지 열기</button>`:'<button class="pri" data-act="go" data-k="log:new" style="background:var(--acc);color:#fff">오늘 감리일지 작성</button>'}<button data-act="go" data-k="photo:new">오늘 사진대지 만들기</button>${s.pname?'':'<button data-act="go" data-k="site">현장정보 입력</button>'}</div>
+   <div class="muted">감리일지 ${logs.length}건 · 사진대지 ${recsOf('photo').length}건 · 필수확인점 ${ck.length}건 · 자체점검 ${sc.length}건</div></div>
+   <div class="card"><h2 style="margin-bottom:6px">매일 · 상시 업무</h2>${lst(['감리일지 작성 및 건축물생애이력관리시스템 <b>매일 등록</b> (공종, 감리내용, 지적사항·처리결과, 안전점검표 현황, 특기사항)','필수확인점·주요 해체 시 사진·동영상 촬영, 공정별로 구분 보관','위험 시 관리자·해체작업자에게 시정·중지 요청, 계속 시 허가권자 보고',(s.resident==='상주'?'상주감리: 현장대리인 상주 및 현장배치 건설기술인 투입 확인':'해체 시공 중 현장대리인 상주 여부 확인')])}</div></div>
+   <h2 style="font-size:20px;margin:0 0 10px">단계별 업무와 필요 서식 <span class="muted" style="font-weight:400">— 서울시 해체공사장 총괄 운영지침 (2026.10)</span></h2><div class="steps">${html}</div>`;
+}
+
+/* ---------- 출력 ---------- */
+function printView(){
+  const all=[...S.recs.values()].filter(r=>PAGES[r.kind]).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||['selfcheck','check','log','photo','docs'].indexOf(a.kind)-['selfcheck','check','log','photo','docs'].indexOf(b.kind)||dayOrder(a,b));
+  const dates=[...new Set(all.map(r=>r.date))].sort().reverse();
+  return `<div class="cols"><div class="card"><h2>여러 서류를 하나의 PDF로</h2>
+   <div class="bar"><select id="dateSel" aria-label="날짜로 선택"><option value="">날짜로 한 번에 선택…</option>${dates.map(d=>`<option value="${d}">${dotDate(d)}</option>`).join('')}</select><button data-act="selnone">선택 해제</button></div>
+   <div class="plist">${all.length?all.map(r=>`<label><input type="checkbox" value="${r.id}" class="pk"><span>${esc(recLabel(r))}</span></label>`).join(''):'<p class="muted">작성된 서류가 없습니다.</p>'}</div>
+   <div class="bar" style="margin-top:12px"><button class="pri" data-act="pdfsel">선택한 서류 PDF 저장</button>${S.canPrint?'<button data-act="printsel">선택한 서류 인쇄</button>':''}</div></div>
+   <div class="card"><h2>백업</h2><p class="muted">저장 위치: ${S.mode==='cloud'?'내 계정 (이 페이지를 여는 어느 기기에서나 같은 데이터)':S.mode==='local'?'이 브라우저 (다른 기기와 공유되지 않음)':'임시 (새로고침하면 사라짐)'}</p>
+   <p>작성 내용을 JSON 파일로 내보내거나 다시 불러올 수 있습니다.${S.mode!=='cloud'?' 이 브라우저에 저장된 사진도 백업 파일에 함께 들어갑니다.':''}</p>
+   <div class="bar"><button data-act="export">백업 파일 저장</button><span class="btn file">백업 불러오기<input type="file" accept=".json,application/json" data-act="import"></span></div></div></div>`;
+}
+
+/* ---------- PDF ---------- */
+function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('라이브러리를 불러오지 못했습니다'));document.head.appendChild(s)})}
+async function makePdf(recs,filename){
+  busy(true,'PDF 만드는 중…');
+  try{
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    await document.fonts.ready;
+    const pages=recs.flatMap(r=>PAGES[r.kind](r));
+    const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true});
+    const stage=$('#stage');
+    for(let i=0;i<pages.length;i++){
+      busy(true,`PDF 만드는 중… ${i+1} / ${pages.length}쪽`);
+      stage.innerHTML=pages[i];const el=stage.firstElementChild;
+      await preloadBg(el);
+      const cv=await html2canvas(el,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,windowWidth:900,onclone:d=>{d.getElementById('stage').style.left='0'}});
+      if(i)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',.9),'JPEG',0,0,210,297);
+    }
+    stage.innerHTML='';
+    const blob=pdf.output('blob');
+    await saveFile(filename,blob);
+  }catch(e){console.error(e);toast('PDF 저장 실패: '+(e.message||e.code||e),5000)}
+  finally{busy(false)}
+}
+function preloadBg(el){const urls=[...el.querySelectorAll('[style*="background-image"]')].map(x=>(/url\(['"]?(.*?)['"]?\)/.exec(x.style.backgroundImage)||[])[1]).filter(Boolean);
+  return Promise.all(urls.map(u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u})))}
+async function saveFile(name,data){
+  if(S.dl){try{await S.dl.save({filename:name,data});toast('저장했습니다: '+name)}catch(e){if(e&&e.code==='declined')toast('저장을 취소했습니다');else if(e&&e.code==='host_unavailable')toast('이 앱에서는 파일을 저장할 수 없습니다. 브라우저나 컴퓨터에서 열어 주세요.',5000);else toast('저장 실패: '+(e&&e.message||e),5000)}return}
+  if(window.claude&&!S.canPrint){toast('이 화면에서는 파일 저장을 사용할 수 없습니다',4000);return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('저장했습니다: '+name);
+}
+function doPrint(recs){const pa=$('#printArea');pa.innerHTML=recs.flatMap(r=>PAGES[r.kind](r)).join('');setTimeout(()=>{window.print()},300)}
+const fname=r=>`${KNAME[r.kind].replace(/\s/g,'')}_${compact(r.date)}${r.kind==='check'?'_'+(+r.stage+1)+'차':''}.pdf`;
+
+/* ---------- 화면 전환 ---------- */
+function render(){
+  const t=S.tab;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));
+  $('#siteName').textContent=site().pname||'';
+  const m=$('#main');
+  m.innerHTML=t==='guide'?guideView():t==='site'?siteView():t==='print'?printView():docView(t);
+  const pv=$('#pvs');if(pv){ro.disconnect();ro.observe(pv);renderPreview()}
+  bindDrop();
+}
+function route(){const h=location.hash.slice(1);S.tab=['guide','site','log','photo','check','selfcheck','docs','print'].includes(h)?h:'guide';render();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+function go(k){const [t,x]=k.split(':');
+  if(x==='new'){const r=newRec(t);S.recs.set(r.id,r);S.cur[t]=r.id;dirty(r,true)}
+  else if(t==='check'&&x!==undefined){const ex=recsOf('check').find(r=>+r.stage===+x);if(ex)S.cur.check=ex.id;else{const r=newRec('check');r.stage=+x;S.recs.set(r.id,r);S.cur.check=r.id;dirty(r,true)}}
+  if(location.hash==='#'+t)render();else location.hash=t;
+}
+
+/* ---------- 이벤트 ---------- */
+const curRec=()=>S.tab==='site'?site():S.recs.get(S.cur[S.tab]);
+document.addEventListener('input',e=>{const p=e.target.dataset&&e.target.dataset.p;if(!p)return;
+  let r=curRec();if(S.tab==='site'&&!S.recs.has('site')){r={id:'site',kind:'site'};S.recs.set('site',r)}
+  if(!r)return;let v=e.target.value;if(p==='stage'){v=+v}
+  setP(r,p,v);dirty(r);
+  if(p==='stage'||p==='date'){const sel=$('#recSel');if(sel&&sel.selectedOptions[0])sel.selectedOptions[0].textContent=recLabel(r)}
+  if(p==='stage')render();else if(S.tab==='site')$('#siteName').textContent=site().pname||'';else schedPv();
+});
+document.addEventListener('change',async e=>{const el=e.target;
+  if(el.id==='recSel'){S.cur[S.tab]=el.value;render();return}
+  if(el.id==='dateSel'){document.querySelectorAll('.pk').forEach(c=>{c.checked=S.recs.get(c.value)?.date===el.value});return}
+  const act=el.dataset&&el.dataset.act;if(!act||!el.files||!el.files.length)return;
+  const files=[...el.files];el.value='';
+  if(act==='import'){try{const j=JSON.parse(await files[0].text());const arr=Array.isArray(j.records)?j.records:[];let n=0;
+      if(j.images&&typeof j.images==='object'){for(const k in j.images){if(!k.startsWith('l:')||typeof j.images[k]!=='string'||!j.images[k].startsWith('data:image/'))continue;try{const bl=await (await fetch(j.images[k])).blob();if(IDB)await idbReq('imgs','readwrite',s=>s.put(bl,k));imgCache[k]=URL.createObjectURL(bl)}catch(e){}}}for(const r of arr){if(r&&r.id&&r.kind){S.recs.set(r.id,r);await persist(r);n++}}toast(`${n}건을 불러왔습니다`);render()}catch(err){toast('백업 파일을 읽지 못했습니다')}return}
+  if(act==='seal'){let r=site();if(!S.recs.has('site'))S.recs.set('site',r);busy(true,'도장 처리 중…');try{const b=await stampify(files[0]);r[el.dataset.k]=await putImg(b);dirty(r,true);render()}catch(err){toast('이미지를 처리하지 못했습니다')}finally{busy(false)}return}
+  const r=curRec();if(!r)return;
+  busy(true,'사진 올리는 중…');
+  try{
+    await pendSet({rec:r.id,op:act==='slot'?'slot':'add',i:+el.dataset.i,n:files.length});
+    if(act==='slot'){const b=await compress(files[0]);r.photos[+el.dataset.i].ref=await putImg(b)}
+    if(act==='addph'){r.photos=r.photos||[];for(let i=0;i<files.length;i++){busy(true,`사진 올리는 중… ${i+1} / ${files.length}`);const b=await compress(files[i],r.kind==='docs'?2400:1600,r.kind==='docs'?.86:.82);r.photos.push({ref:await putImg(b),cap:''})}}
+    r.updated=Date.now();busy(true,'저장 중…');await persist(r);await pendClear();render();
+    toast(act==='slot'?'사진을 넣고 저장했습니다':`사진 ${files.length}장을 넣고 저장했습니다`);
+  }catch(err){console.error(err);pendClear();toast('사진을 올리지 못했습니다: '+(err.message||err),5000)}finally{busy(false)}
+});
+
+async function openGallery(){
+  const r=curRec();if(!r||!S.assets)return;
+  busy(true,'올린 사진 불러오는 중…');let list;
+  try{list=(await S.assets.list()).assets||[]}catch(e){busy(false);toast('사진 목록을 불러오지 못했습니다: '+(e&&(e.code||e.message)||e),5000);return}
+  busy(false);
+  const used=new Set();S.recs.forEach(x=>{(x.photos||[]).forEach(p=>{if(p&&p.ref)used.add(p.ref)});['seal','wseal'].forEach(k=>{if(x[k])used.add(x[k])})});
+  const imgs=list.filter(a=>/^image\/(jpeg|png|webp|gif)/.test(a.contentType)).reverse();
+  const free=imgs.filter(a=>!used.has('a:'+a.id));
+  const fmt=t=>{try{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}catch(e){return ''}};
+  const cell=a=>`<label style="background-image:url('/_blob/${esc(a.id)}')"><input type="checkbox" value="${esc(a.id)}"><span>${esc(fmt(a.createdAt))}${used.has('a:'+a.id)?' · 사용중':''}</span></label>`;
+  const g=$('#gal');
+  g.innerHTML=`<div class="box"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:17px">올린 사진 다시 넣기</b><button data-g="close">닫기</button></div>
+   <div class="muted" style="margin-top:6px">이미 서버에 올라간 사진입니다. 넣을 사진을 고르고 아래 버튼을 누르세요. (최근 순)</div>
+   <div style="margin-top:10px;font-weight:700">아직 어느 서류에도 안 들어간 사진 ${free.length}장</div>
+   <div class="grid">${free.map(cell).join('')||'<div class="muted">없음</div>'}</div>
+   <details><summary style="cursor:pointer;padding:6px 0">이미 사용 중인 사진도 보기 (${imgs.length-free.length}장)</summary><div class="grid">${imgs.filter(a=>used.has('a:'+a.id)).map(cell).join('')}</div></details>
+   <div style="position:sticky;bottom:0;background:#fff;padding-top:8px;display:flex;gap:8px"><button class="pri" data-g="add" style="flex:1">선택한 사진 넣기</button></div></div>`;
+  g.style.display='flex';
+  g.onclick=async e=>{const b=e.target.closest('[data-g]');if(e.target===g||(b&&b.dataset.g==='close')){g.style.display='none';g.innerHTML='';return}
+    if(b&&b.dataset.g==='add'){const ids=[...g.querySelectorAll('input:checked')].map(x=>x.value);if(!ids.length){toast('사진을 골라 주세요');return}
+      r.photos=r.photos||[];let n=0;
+      if(r.kind==='selfcheck'){for(const id of ids){const slot=r.photos.find(p=>!p.ref);if(!slot)break;slot.ref='a:'+id;n++}}
+      else{for(const id of ids){r.photos.push({ref:'a:'+id,cap:''});n++}}
+      g.style.display='none';g.innerHTML='';r.updated=Date.now();busy(true,'저장 중…');try{await persist(r)}finally{busy(false)}render();toast(`사진 ${n}장을 넣었습니다`)}};
+}
+let delArm=null;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||b.tagName==='INPUT')return;const act=b.dataset.act;const r=curRec();
+  const i=+b.dataset.i;
+  switch(act){
+   case 'new':{const n=newRec(S.tab);S.recs.set(n.id,n);S.cur[S.tab]=n.id;dirty(n,true);render();break}
+   case 'dup':{const n=clone(r);n.id=uid();n.date=today();n.updated=Date.now();if(n.kind==='photo'){n.startNo=nextPhotoNo(n.date);n.photos=[]}if(n.kind==='docs')n.photos=[];S.recs.set(n.id,n);S.cur[S.tab]=n.id;dirty(n,true);render();toast('복제했습니다 (날짜는 오늘로)');break}
+   case 'del':{if(delArm!==r.id){delArm=r.id;b.textContent='한 번 더 누르면 삭제';setTimeout(()=>{if(delArm===r.id){delArm=null;b.textContent='삭제'}},4000);break}delArm=null;await removeRec(r.id);S.cur[S.tab]=null;render();toast('삭제했습니다');break}
+   case 'gallery':openGallery();break;
+   case 'fitph':{const x=r.photos[i];if(x.fit==='contain')delete x.fit;else x.fit='contain';dirty(r,true);render();break}
+   case 'rot':{const x=r.photos[i];busy(true,'사진 돌리는 중…');try{const d=+b.dataset.d||1;await pendSet({rec:r.id,op:'rot',i});x.ref=await rotateRef(x.ref,d);r.updated=Date.now();await persist(r);await pendClear();render();toast(d>0?'오른쪽으로 90° 돌렸습니다':'왼쪽으로 90° 돌렸습니다')}catch(err){pendClear();toast('사진을 돌리지 못했습니다: '+(err.message||err),5000)}finally{busy(false)}break}
+   case 'go':go(b.dataset.k);break;
+   case 'open':{const x=S.recs.get(b.dataset.id);S.cur[x.kind]=x.id;go(x.kind);break}
+   case 'sample':{const s=site();Object.assign(s,SAMPLE_SITE,{id:'site',kind:'site'});S.recs.set('site',s);dirty(s,true);render();break}
+   case 'clrseal':{const s=site();delete s[b.dataset.k];dirty(s,true);render();break}
+   case 'tpl':{const t=LOG_TPL[i];r.rows[0]={g:t[1],c:t[2],n:t[3]};dirty(r);render();break}
+   case 'copyprev':{const p=S.recs.get(b.dataset.id);r.rows=clone(p.rows);r.weather=r.weather||p.weather;dirty(r);render();break}
+   case 'addrow':r.rows.push({g:'',c:'',n:''});dirty(r);render();break;
+   case 'delrow':r.rows.splice(i,1);dirty(r);render();break;
+   case 'addit':r.stages[i].items.push({n:'',c:'',w:'',s:'',a:''});dirty(r);render();break;
+   case 'delit':{const key=r.id+':'+i+':'+b.dataset.j;if(delArm!==key){delArm=key;b.textContent='삭제?';b.classList.add('arm');setTimeout(()=>{if(delArm===key){delArm=null;b.textContent='✕';b.classList.remove('arm')}},4000);break}delArm=null;r.stages[i].items.splice(+b.dataset.j,1);dirty(r,true);render();toast('항목을 지웠습니다 (잘못 지웠으면 ‘기본 항목 복구’)',3500);break}
+   case 'restit':{const st=r.stages[i];const have=new Set(st.items.map(x=>(x.n||'').trim()));const add=DEF_ITEMS[i].filter(n=>!have.has(n));
+     const items=DEF_ITEMS[i].map(n=>st.items.find(x=>(x.n||'').trim()===n)||{n,c:'',w:'',s:'',a:''});st.items.forEach(x=>{if(!DEF_ITEMS[i].includes((x.n||'').trim()))items.push(x)});st.items=items;
+     let nt=false;if(!st.note&&DEF_NOTES[i]){st.note=i===+r.stage?`금회점검 (${DEF_NOTES[i]})`:DEF_NOTES[i];nt=true}
+     dirty(r,true);render();toast(add.length||nt?`${i+1}단계 기본 항목 ${add.length}개${nt?'와 단계 표시':''}를 되살렸습니다`:'빠진 기본 항목이 없습니다',3500);break}
+   case 'allok':r.stages[+r.stage].items.forEach(it=>{if(!it.w)it.w='이상없음';if(!it.s)it.s='이상없음'});dirty(r);render();break;
+   case 'selfall':r.rows.forEach((x,k)=>{if(![10,11,12,15].includes(k)){x.w='○';x.s='○'}});dirty(r);render();break;
+   case 'up':if(i>0){[r.photos[i-1],r.photos[i]]=[r.photos[i],r.photos[i-1]];dirty(r);render()}break;
+   case 'down':if(i<r.photos.length-1){[r.photos[i+1],r.photos[i]]=[r.photos[i],r.photos[i+1]];dirty(r);render()}break;
+   case 'delph':r.photos.splice(i,1);dirty(r);render();break;
+   case 'clrslot':r.photos[i].ref='';dirty(r);render();break;
+   case 'pdf':makePdf([r],fname(r));break;
+   case 'print':doPrint([r]);break;
+   case 'bundle':{const ph=[...recsOf('photo').filter(x=>x.date===r.date).sort(dayOrder),...recsOf('docs').filter(x=>x.date===r.date).sort(dayOrder)];makePdf([r,...ph],`필수확인점${+r.stage+1}차_${STAGES[+r.stage].replace(/\s/g,'')}_${compact(r.date)}.pdf`);if(!ph.length)toast('같은 날짜의 사진대지가 없어 점검표만 저장합니다',4000);break}
+   case 'mail':{const s=site();const st=r.stages[+r.stage];const res=st.items.filter(x=>x.n).map(x=>`  - ${x.n}: ${x.s||x.w||'확인'}${x.a?` (조치: ${x.a})`:''}`).join('\n');
+     const subj=`[필수확인점 점검결과 보고] ${s.pname||''} - ${+r.stage+1}. ${STAGES[+r.stage]} (${dotDate(r.date)})`;
+     const body=`${s.gu?s.gu+' 귀하\n\n':''}안녕하십니까. ${s.pname||''} 해체공사감리자 ${s.supOrg||''} ${s.sup||''}입니다.\n\n「서울특별시 해체공사장 총괄 운영지침」에 따라 감리 필수확인점(${+r.stage+1}. ${STAGES[+r.stage]}) 안전점검을 ${kDate(r.date)} 실시하고 그 결과를 보고드립니다.\n\n○ 점검위치: ${r.loc||s.short||''}\n○ 점검결과\n${res}\n\n첨부: 해체공사 안전점검표(별지 제2호서식), 점검 주요사진, 현장사진대지\n\n감사합니다.\n${s.sup||''} 드림`;
+     $('#mailbox').innerHTML=`<div class="card" style="background:var(--bg)"><label class="f"><span>받는 사람</span><input readonly value="${esc(s.guMail||'(현장정보에 구청 담당자 이메일을 입력하세요)')}"></label><label class="f"><span>제목</span><input readonly id="mSubj" value="${esc(subj)}"></label><label class="f"><span>본문</span><textarea readonly id="mBody" rows="10">${esc(body)}</textarea></label><button data-act="copymail" class="pri">제목과 본문 복사</button> <span class="muted">메일 앱에 붙여넣고 ‘보고용 묶음 PDF’를 첨부하세요.</span></div>`;break}
+   case 'copymail':{const txt=$('#mSubj').value+'\n\n'+$('#mBody').value;try{await navigator.clipboard.writeText(txt);toast('복사했습니다')}catch(err){$('#mBody').select();toast('본문을 선택했습니다. 길게 눌러 복사하세요')}break}
+   case 'selnone':document.querySelectorAll('.pk').forEach(c=>c.checked=false);break;
+   case 'pdfsel':case 'printsel':{const ids=[...document.querySelectorAll('.pk:checked')].map(c=>c.value);if(!ids.length){toast('출력할 서류를 선택하세요');break}const rs=ids.map(id=>S.recs.get(id));
+     if(act==='printsel')doPrint(rs);else{const ds=[...new Set(rs.map(x=>x.date))].sort();makePdf(rs,`해체감리서류_${compact(ds[0])}${ds.length>1?'-'+compact(ds[ds.length-1]):''}.pdf`)}break}
+   case 'export':{busy(true,'백업 파일 만드는 중…');try{const images={};const refs=new Set();S.recs.forEach(x=>{(x.photos||[]).forEach(q=>q&&q.ref&&refs.add(q.ref));['seal','wseal'].forEach(k=>x[k]&&refs.add(x[k]))});
+     for(const ref of refs){if(!ref.startsWith('l:')||!imgCache[ref])continue;try{const bl=await (await fetch(imgCache[ref])).blob();images[ref]=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(bl)})}catch(e){}}
+     const data=JSON.stringify({app:'haeche-gamri',version:2,exported:new Date().toISOString(),records:[...S.recs.values()],images});saveFile(`해체감리_백업_${compact(today())}.json`,data);toast(`백업 파일을 저장했습니다 (서류 ${S.recs.size}건, 사진 ${Object.keys(images).length}장 포함)`,4000)}finally{busy(false)}break}
+  }
+});
+function bindDrop(){const d=$('#drop');if(!d)return;
+  d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('over')});d.addEventListener('dragleave',()=>d.classList.remove('over'));
+  d.addEventListener('drop',async e=>{e.preventDefault();d.classList.remove('over');const fs=[...e.dataTransfer.files].filter(f=>f.type.startsWith('image/'));if(!fs.length)return;const r=curRec();busy(true,'사진 올리는 중…');try{for(let i=0;i<fs.length;i++){busy(true,`사진 올리는 중… ${i+1} / ${fs.length}`);r.photos.push({ref:await putImg(await compress(fs[i],r.kind==='docs'?2400:1600,r.kind==='docs'?.86:.82)),cap:''})}dirty(r,true);render()}catch(err){toast('사진을 올리지 못했습니다')}finally{busy(false)}})}
+
+/* ---------- 받은 서류 가져오기 (Claude가 넣어 둔 지난 서류) ---------- */
+async function importInbox(db){
+  try{const snap=await withTO(db.collection('inbox').get(),10000);if(!snap||snap.empty||snap.metadata.fromCache)return;let n=0;
+    for(const d of snap.docs){const r=clone({...d.data(),id:d.id});if(!r.kind)continue;
+      if(r.kind==='site'&&S.recs.has('site')){const cur=S.recs.get('site');let ch=0;for(const k in r)if(!cur[k]){cur[k]=r[k];ch=1}if(ch){await S.col.doc('site').set(clone(cur));n++}}
+      else if(!S.recs.has(d.id)){S.recs.set(d.id,r);await S.col.doc(d.id).set(clone(r));n++}
+      await db.doc('inbox/'+d.id).delete().catch(()=>{})}
+    if(n)setTimeout(()=>toast(`올려주신 지난 서류 ${n}건을 불러왔습니다`,4000),500);
+  }catch(e){console.warn('inbox',e)}
+}
+/* ---------- 시작 ---------- */
+async function init(){
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+  const inClaude=!!(window.claude&&typeof window.claude.use==='function');
+  S.canPrint=!inClaude;
+  if(inClaude){
+    const [db,user,assets,dl]=await Promise.all(['db','user','assets','downloads'].map(n=>withTO(window.claude.use(n).catch(()=>null),20000)));
+    S.assets=assets;S.dl=dl;
+    let id=null;if(user){try{id=await user.id()}catch(e){}}
+    if(db&&id){S.col=db.collection('data/users/'+id);
+      try{const snap=await withTO(S.col.get(),15000);if(!snap)throw new Error('timeout');snap.docs.forEach(d=>S.recs.set(d.id,clone({...d.data(),id:d.id})));S.mode='cloud';await importInbox(db)}catch(e){console.warn(e);S.col=null}}
+  }
+  if(S.mode!=='cloud'){
+    try{IDB=await idbOpen();const all=await idbReq('recs','readonly',s=>s.getAll());all.forEach(r=>S.recs.set(r.id,r));S.mode='local';await loadLocalImgs()}catch(e){S.mode='mem'}
+  }else{try{IDB=await idbOpen();await loadLocalImgs()}catch(e){}}
+  if(S.mode==='cloud')await recoverPending().catch(e=>console.warn('recover',e));
+  $('#mode').textContent=S.mode==='cloud'?'내 계정에 자동 저장':S.mode==='local'?'이 브라우저에 자동 저장':'저장소 없음 — 백업 파일로 보관하세요';
+  route();
+}
+init();
+}
+</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>
