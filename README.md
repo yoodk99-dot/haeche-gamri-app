@@ -6,4 +6,8 @@
 - 대한민국 건축사 무료사용 가능
 - 자료는 사용하는 기기의 브라우저에만 저장됩니다. 백업 파일을 꼭 받아 두세요.
 
+설치 주소: https://yoodk99-dot.github.io/haeche-gamri-app/
+
+사용설명서: [사용설명서.pdf](사용설명서.pdf)
+
 휴대폰 설치: Android는 Chrome ⋮ → 앱 설치, iPhone은 Safari 공유 → 홈 화면에 추가.
