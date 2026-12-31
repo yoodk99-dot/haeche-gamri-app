@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<title>해체공사감리 서식작성 앱 (2026.12.21 22:30)</title>
+<title>해체공사감리 서식작성 앱 (2026.12.31 17:50)</title>
 <meta name="claude:search" content="해체공사 감리자가 서울시 해체공사장 총괄 운영지침에 따른 단계별 서식을 작성하는 도구입니다. 현장정보를 한 번 입력하고 공사감리일지, 현장사진대지, 필수확인점 안전점검표, 착공신고 자체 안전점검표를 작성해 A4 PDF로 저장합니다. 사진을 올려 2열 사진대지를 만들고 단계별 업무 진행 현황을 확인합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -226,7 +226,7 @@ table.cked td.nm .dl.arm{width:auto;padding:0 6px;background:#c0392b;color:#fff}
 </head>
 <body>
 <header><div class="hw">
-  <div class="top"><h1 class="app">해체감리 서식작성</h1><span class="sitename" id="siteName"></span><span class="mode"><span id="mode">불러오는 중…</span> · 버전 2026.12.21 22:30</span></div>
+  <div class="top"><h1 class="app">해체감리 서식작성</h1><span class="sitename" id="siteName"></span><span class="mode"><span id="mode">불러오는 중…</span> · 버전 2026.12.31 17:50</span></div>
   <nav id="nav">
     <a href="#guide" data-t="guide">단계별 업무</a>
     <a href="#site" data-t="site">현장정보</a>
@@ -322,7 +322,7 @@ const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 const isPdf=f=>f&&(f.type==='application/pdf'||/\.pdf$/i.test(f.name||''));
 async function pdfPages(file,max=2400,q=.86,onPage){ // PDF 한 쪽 = JPEG 한 장
   await loadScript(PDFJS+'pdf.min.js');const L=window.pdfjsLib;L.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';
-  const doc=await L.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;const out=[];
+  const doc=await L.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;const out=[];
   for(let n=1;n<=doc.numPages;n++){onPage&&onPage(n,doc.numPages);const pg=await doc.getPage(n);const v0=pg.getViewport({scale:1});
     const sc=max/Math.max(v0.width,v0.height),v=pg.getViewport({scale:sc});const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);
     const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:ctx,viewport:v}).promise;
@@ -394,7 +394,7 @@ function newRec(kind){
   if(kind==='photo')Object.assign(r,{title:'',startNo:nextPhotoNo(r.date),fit:'cover',photos:[]});
   if(kind==='docs')Object.assign(r,{title:'',photos:[]});
   if(kind==='check'){const st=nextStage();Object.assign(r,{loc:'',stage:st,stages:DEF_ITEMS.map(a=>({note:'',items:a.map(n=>({n,c:'',w:'',s:'',a:''}))})),photos:[]})}
-  if(kind==='selfcheck')Object.assign(r,{addr:'',cctv:'4',recd:'녹화됨',asb:'없음',rows:SELF_ROWS.map((x,i)=>({w:[9,10,11,12,15].includes(i)&&i!==9?'':'○',s:[9,10,11,12,15].includes(i)&&i!==9?'':'○',m:[11,12,15].includes(i)?'해당없음':''})),photos:SELF_PHOTOS.map(l=>({ref:'',cap:l}))});
+  if(kind==='selfcheck')Object.assign(r,{addr:'',cctv:'',recd:'',asb:'',rows:SELF_ROWS.map(()=>({w:'',s:'',m:''})),photos:SELF_PHOTOS.map(l=>({ref:'',cap:l}))}); // 점검 결과는 미리 채우지 않는다
   return r;
 }
 const recsOf=k=>[...S.recs.values()].filter(r=>r.kind===k).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.updated-a.updated);
@@ -552,7 +552,7 @@ function formCheck(r){
 }
 function formSelf(r){
   return `<div class="card"><h2>착공신고 자체 안전점검표 (별지 제3호서식)</h2>
-  <div class="g2">${fld('점검일자','date',{type:'date'})}${fld('CCTV 설치 개소','cctv')}${fld('녹화여부','recd')}${fld('기관석면조사결과','asb',{type:'sel',opts:['없음','있음']})}</div>
+  <div class="g2">${fld('점검일자','date',{type:'date'})}${fld('CCTV 설치 개소','cctv')}${fld('녹화여부','recd')}${fld('기관석면조사결과','asb',{type:'sel',opts:['','없음','있음']})}</div>
   ${fld('현장 주소 (비우면 현장정보)','addr',{ph:site().addr||''})}
   <div class="chips"><button data-act="selfall">시공자·감리자 모두 ○</button></div>
   <div class="srow ith" style="font-weight:700"><div>점검항목</div><div>시공자</div><div>감리자</div><div>내용</div></div>
@@ -616,7 +616,7 @@ function guideView(){
     else if(x.done){cls='done';tag=`<span class="tag ok">${x.done}</span>`}
     return `<div class="step ${cls}"><div class="n">${i+1}</div><div><h3>${x.t} ${tag}</h3><div class="muted">${x.w}</div>${lst(x.d)}${x.f?`<div><b style="font-size:14px">필요 서식</b>${lst(x.f)}</div>`:''}</div></div>`}).join('');
   const todayLog=logs.find(r=>r.date===t);const nextCp=[0,1,2,3].find(i=>!doneCk(i).length);
-  return `<div class="card" style="margin-bottom:14px;border-left:5px solid var(--acc)"><div style="font-size:18px;font-weight:800;margin-bottom:6px">해체공사감리 서식작성 앱</div><div style="line-height:1.8">버전 : 2026.12.21 22:30<br>작성자 : (주)유용준건축사사무소<br><b>대한민국 건축사 무료사용 가능</b></div><div class="muted" style="margin-top:6px;font-size:13px">자료는 이 기기(PC·휴대폰)의 이 브라우저에만 저장됩니다. 다른 기기로 옮기거나 보관하려면 ‘출력·백업’ 탭에서 백업 파일을 저장하세요.</div></div><div class="hero"><div class="card"><div class="muted">${esc(s.pname||'현장정보를 먼저 입력하세요')}</div><div class="big" style="margin:6px 0 10px">${nextCp===undefined?'필수확인점 4단계 점검을 모두 기록했습니다':`다음 필수확인점: ${nextCp+1}. ${STAGES[nextCp]}`}</div>
+  return `<div class="card" style="margin-bottom:14px;border-left:5px solid var(--acc)"><div style="font-size:18px;font-weight:800;margin-bottom:6px">해체공사감리 서식작성 앱</div><div style="line-height:1.8">버전 : 2026.12.31 17:50<br>작성자 : (주)유용준건축사사무소<br><b>대한민국 건축사 무료사용 가능</b></div><div class="muted" style="margin-top:6px;font-size:13px">자료는 이 기기(PC·휴대폰)의 이 브라우저에만 저장됩니다. 다른 기기로 옮기거나 보관하려면 ‘출력·백업’ 탭에서 백업 파일을 저장하세요.</div></div><div class="hero"><div class="card"><div class="muted">${esc(s.pname||'현장정보를 먼저 입력하세요')}</div><div class="big" style="margin:6px 0 10px">${nextCp===undefined?'필수확인점 4단계 점검을 모두 기록했습니다':`다음 필수확인점: ${nextCp+1}. ${STAGES[nextCp]}`}</div>
    <div class="chips">${todayLog?`<button data-act="open" data-id="${todayLog.id}">오늘 감리일지 열기</button>`:'<button class="pri" data-act="go" data-k="log:new" style="background:var(--acc);color:#fff">오늘 감리일지 작성</button>'}<button data-act="go" data-k="photo:new">오늘 사진대지 만들기</button>${s.pname?'':'<button data-act="go" data-k="site">현장정보 입력</button>'}</div>
    <div class="muted">감리일지 ${logs.length}건 · 사진대지 ${recsOf('photo').length}건 · 필수확인점 ${ck.length}건 · 자체점검 ${sc.length}건</div></div>
    <div class="card"><h2 style="margin-bottom:6px">매일 · 상시 업무</h2>${lst(['감리일지 작성 및 건축물생애이력관리시스템 <b>매일 등록</b> (공종, 감리내용, 지적사항·처리결과, 안전점검표 현황, 특기사항)','필수확인점·주요 해체 시 사진·동영상 촬영, 공정별로 구분 보관','위험 시 관리자·해체작업자에게 시정·중지 요청, 계속 시 허가권자 보고',(s.resident==='상주'?'상주감리: 현장대리인 상주 및 현장배치 건설기술인 투입 확인':'해체 시공 중 현장대리인 상주 여부 확인')])}</div></div>
